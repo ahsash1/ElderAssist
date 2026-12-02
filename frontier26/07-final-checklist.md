@@ -1,0 +1,54 @@
+# Step 9: Final submission checklist
+
+Tick each item before you press **Submit**. Items marked ⚠️ need action from you; I couldn't do them for you.
+
+## Before anything else
+- [ ] ⚠️ **Remove personal data from the public repo.** The repo is **public** (checked 2 Dec 2026), and `guidance_capture.txt` on `master` contains your personal and school email addresses and screen dumps from several apps. Judges will open this repo.
+  - [ ] Delete the file (and add it to `.gitignore`), **and**
+  - [ ] Decide whether to scrub it from git history too. Deleting it only removes it from the latest version; old commits still show it. Scrubbing needs a history rewrite and a force-push to `master`. I can do either, but only with your go-ahead.
+- [ ] ⚠️ **Read the official rules yourself.** I couldn't open the FRONTIER//26 pages (blocked with 403). Check these:
+  - [ ] Exact deadline **and timezone**. For example, if it's 11:45 pm ET on 11 Dec, that's 8:45 am on 12 Dec in the UAE.
+  - [ ] Whether work created before the hackathon is allowed, and how to disclose it (the prototype dates from September 2026).
+  - [ ] Required file types and size limits, plus any video length limit.
+  - [ ] AI-use disclosure requirements.
+  - [ ] Team size limits and eligibility (students, age, country).
+  - [ ] Whether a repo licence is required.
+
+## Repo (proof of concept)
+- [ ] Repo is public: https://github.com/ahsash1/ElderAssist (it is today; keep it that way until judging ends)
+- [ ] Personal data removed (see above)
+- [ ] Add a LICENSE file (MIT or Apache-2.0 are common), if you want it open source or the rules require one
+- [ ] README updated:
+  - [ ] one consistent project name (ElderAssist)
+  - [ ] the README example matches the shipped task ("Get a ride")
+  - [ ] a link to the proposal PDF
+- [ ] Optional: add 2–3 **real device screenshots** to the README and to slide 6 of the deck, replacing the mockups. Use a test account with no real names or addresses visible.
+- [ ] No API keys committed (the prototype reads keys at build time; double-check `local.properties` isn't in git)
+
+## Files to upload
+- [ ] `ElderAssist-FRONTIER26-proposal.pdf` (11 pages)
+- [ ] `ElderAssist-FRONTIER26-deck.pdf` (12 slides + 1 reference slide)
+- [ ] Optional: `ElderAssist-FRONTIER26-deck.pptx` (same slides, with speaker notes)
+- [ ] Before exporting the final versions, fill in `[Team name]` / `[Member names]` on slide 1, then re-run `node build/render_deck.js build/deck.html ElderAssist-FRONTIER26-deck.pdf build/slides` from `frontier26/`
+
+## Devpost form
+- [ ] **SPARK (Ideathon)** track selected
+- [ ] Title, tagline and description pasted from `05-devpost-submission.md`
+- [ ] All `[BRACKETED]` placeholders replaced (team names and roles, AI tools used for the original code, acknowledgements)
+- [ ] Repo link added as proof of concept
+- [ ] Prior-work disclosure included
+- [ ] AI disclosure included (runtime AI plus Claude Code for this submission, plus anything you used in September)
+- [ ] "Built with" tags added
+- [ ] All teammates have joined the Devpost project and accepted the invite
+- [ ] Optional video uploaded (unlisted YouTube or Vimeo, your own account) and link pasted
+
+## Link check (do this logged out / in a private window)
+- [ ] Repo opens without signing in
+- [ ] Uploaded PDFs open from the Devpost page
+- [ ] Video plays without signing in
+- [ ] Spot-check a few reference links in the proposal PDF
+
+## Submit
+- [ ] Submit at least **a few hours before** the deadline (Devpost can be slow at the last minute)
+- [ ] Confirm the project shows as **Submitted**, not Draft
+- [ ] Don't push large changes to the repo during judging
