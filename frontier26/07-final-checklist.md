@@ -3,9 +3,10 @@
 Tick each item before you press **Submit**. Items marked ⚠️ need action from you; I couldn't do them for you.
 
 ## Before anything else
-- [ ] ⚠️ **Remove personal data from the public repo.** The repo is **public** (checked 2 Dec 2026), and `guidance_capture.txt` on `master` contains your personal and school email addresses and screen dumps from several apps. Judges will open this repo.
-  - [ ] Delete the file (and add it to `.gitignore`), **and**
-  - [ ] Decide whether to scrub it from git history too. Deleting it only removes it from the latest version; old commits still show it. Scrubbing needs a history rewrite and a force-push to `master`. I can do either, but only with your go-ahead.
+- [x] **Personal data removed from the public repo** (3 Dec 2026). `guidance_capture.txt`, which held your email addresses, full name and clinic-booking screens, was removed from the whole history of all four branches and force-pushed. No email addresses remain in any commit.
+  - [ ] ⚠️ GitHub still serves the old commits to anyone who has their exact commit IDs, until its cache is purged. To finish the job, open a request with GitHub Support asking them to remove cached views and dereference the old commits for `ahsash1/ElderAssist`. Their docs cover this under "Removing sensitive data from a repository".
+  - [ ] Merge or close your PR from `cleanup/remove-logs-rename-package` (it now sits on the cleaned history). On `master`, add `guidance_capture.txt` to `.gitignore` so Capture Mode dumps can't be committed again.
+  - [ ] Any other clone of this repo (your laptop, teammates) still has the old history: delete it and clone again rather than pulling, or a future push could bring the file back.
 - [ ] ⚠️ **Read the official rules yourself.** I couldn't open the FRONTIER//26 pages (blocked with 403). Check these:
   - [ ] Exact deadline **and timezone**. For example, if it's 11:45 pm ET on 11 Dec, that's 8:45 am on 12 Dec in the UAE.
   - [ ] Whether work created before the hackathon is allowed, and how to disclose it (the prototype dates from September 2026).
@@ -16,7 +17,7 @@ Tick each item before you press **Submit**. Items marked ⚠️ need action from
 
 ## Repo (proof of concept)
 - [ ] Repo is public: https://github.com/ahsash1/ElderAssist (it is today; keep it that way until judging ends)
-- [ ] Personal data removed (see above)
+- [x] Personal data removed from history (see above)
 - [ ] Add a LICENSE file (MIT or Apache-2.0 are common), if you want it open source or the rules require one
 - [ ] README updated:
   - [ ] one consistent project name (ElderAssist)

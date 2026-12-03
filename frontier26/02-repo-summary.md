@@ -36,7 +36,7 @@ I didn't build or run the Android APK, because there is no Android SDK in this e
 
 ## Gaps and inconsistencies worth knowing (and fixing)
 
-1. **Personal data in a public repo.** `guidance_capture.txt` (6,053 lines, committed) contains several of your email addresses from a Google account picker, plus screen dumps from a clinic app and a ride-hailing app. `run_stdout.log` / `run_stderr.log` are build logs that don't need to be in the repo either.
+1. **Personal data in a public repo.** `guidance_capture.txt` (6,053 lines, committed) contains several of your email addresses from a Google account picker, plus screen dumps from a clinic app and a ride-hailing app. **Fixed 3 Dec 2026:** removed from all git history. `run_stdout.log` / `run_stderr.log` are build logs that don't need to be in the repo either.
 2. **API keys compiled into the APK.** `BuildConfig.LLM_API_KEY` / `OPENAI_API_KEY` come from `local.properties` (good, not committed), but anyone can extract them from a distributed APK. That's fine for a demo but not for release. The proposal plans a small proxy.
 3. **Two LLM providers.** Anthropic for rescue and OpenAI for Help. It works, but consolidating on one would simplify keys, privacy review and cost.
 4. **Wording mismatch.** `strings.xml` says the service "never presses anything for you", but the Help flow *can* tap or type when the user explicitly asks (with confirmation for consequential actions). Update the description.
