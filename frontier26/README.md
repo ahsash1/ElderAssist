@@ -5,7 +5,7 @@
 > - `spark/` holds the new SPARK idea.
 > - The ElderAssist proposal, deck and research below were first written for SPARK. They'll be reused for the SHIP writeup and pitch, not submitted to SPARK.
 
-Everything for the SPARK (Ideathon) entry. The app's own code lives in the rest of this repo and serves as the proof of concept.
+The app's own code lives in the rest of this repo.
 
 ## Deliverables
 | File | What it is |
