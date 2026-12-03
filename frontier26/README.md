@@ -1,4 +1,9 @@
-# FRONTIER//26 · SPARK submission pack: ElderAssist
+# FRONTIER//26 submission pack
+
+> **Plan change (3 Dec 2026):** ElderAssist is now our **SHIP (Buildathon)** entry, and **SPARK** gets a new, non-elder-care idea.
+> - `ship/` holds the SHIP work (audit, upgrade options and, later, the writeup).
+> - `spark/` holds the new SPARK idea.
+> - The ElderAssist proposal, deck and research below were first written for SPARK. They'll be reused for the SHIP writeup and pitch, not submitted to SPARK.
 
 Everything for the SPARK (Ideathon) entry. The app's own code lives in the rest of this repo and serves as the proof of concept.
 
