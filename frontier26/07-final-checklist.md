@@ -1,4 +1,6 @@
-# Step 9: Final submission checklist
+# Step 9: Final submission checklist (superseded)
+
+> **Superseded (7 Dec 2026).** This checklist was for the earlier plan of entering ElderAssist in SPARK. Use `ship/05-final-checklist.md` for SHIP (ElderAssist) and `spark/07-final-checklist.md` for SPARK (HerdAhead).
 
 Tick each item before you press **Submit**. Items marked ⚠️ need action from you; I couldn't do them for you.
 

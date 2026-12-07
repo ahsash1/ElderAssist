@@ -1,9 +1,9 @@
 # FRONTIER//26 submission pack
 
 > **Plan change (3 Dec 2026):** ElderAssist is now our **SHIP (Buildathon)** entry, and **SPARK** gets a new, non-elder-care idea.
-> - `ship/` holds the SHIP work: audit, upgrade options, the Devpost writeup (`03-devpost-writeup.md`) and the demo video script (`04-demo-video-script.md`).
-> - `spark/` holds the new SPARK idea.
-> - The ElderAssist proposal, deck and research below were first written for SPARK. They'll be reused for the SHIP writeup and pitch, not submitted to SPARK.
+> - `ship/` holds the SHIP work: audit, upgrade options, the Devpost writeup (`03-devpost-writeup.md`), the demo video script (`04-demo-video-script.md`) and the final checklist (`05-final-checklist.md`).
+> - `spark/` holds the new SPARK idea, **HerdAhead** (first called HerdWatch, renamed because Herdwatch is an existing livestock app): research, competitor scan, proposal PDF, deck (PDF and PPTX), Devpost text, pitch script and checklist. See `spark/README.md`.
+> - The ElderAssist proposal, deck and research below were first written for SPARK. They're **not** submitted to SPARK; they're background for the SHIP entry.
 
 The app's own code lives in the rest of this repo.
 

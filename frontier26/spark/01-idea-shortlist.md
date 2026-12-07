@@ -1,5 +1,7 @@
 # SPARK: idea shortlist (none of them about elder care)
 
+> **Update (7 Dec 2026):** we chose idea 1. **"Herdwatch" turned out to be an existing livestock-management app** (Ireland and UK), so the idea is now called **HerdAhead**. The research brief also found that local-language voice alerts already exist (Hassan, Karnataka), so the originality claim changed: see `03-competitor-scan.md`. Death figures below were later replaced with the government's primary data (PIB), which differ slightly from the Business Standard series.
+
 Each idea remixes something with **real traction**: a peer-reviewed result, a deployed system or a popular open-source project. It adds a new angle and is buildable from named open-source tools. Every number below was checked against the linked source on 3 Dec 2026. Names are working titles; I'll check for clashes before we commit to one.
 
 ---
