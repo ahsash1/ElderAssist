@@ -81,6 +81,14 @@ class OverlayController(private val service: AccessibilityService) {
         view.message = "All done!"
     }
 
+    /** Scam pause (see ScamGuard): a calm banner asking the person to stop and check first. */
+    fun showScamPause(message: String) {
+        ensureAttached()
+        view.mode = OverlayView.Mode.SCAM_PAUSE
+        view.targetRect = null
+        view.message = message
+    }
+
     fun hide() {
         helpButton.hide()
         if (!attached) return

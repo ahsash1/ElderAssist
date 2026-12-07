@@ -41,6 +41,9 @@ fun Matcher.matches(element: ScreenElement): Boolean = when (this) {
  * the topmost.
  */
 fun GuidanceStep.findElement(elements: List<ScreenElement>): ScreenElement? {
+    val visible = elements.filter { it.isVisible }
+    if (onlyWhenScreenShows.isNotEmpty() && onlyWhenScreenShows.none { m -> visible.any { m.matches(it) } }) return null
+    if (notWhenScreenShows.any { m -> visible.any { m.matches(it) } }) return null
     for (matcher in matchers) {
         val hits = elements.filter { it.isVisible && matcher.matches(it) }
         if (hits.isNotEmpty()) {

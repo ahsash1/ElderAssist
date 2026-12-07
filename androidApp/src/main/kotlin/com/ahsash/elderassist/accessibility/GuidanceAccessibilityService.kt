@@ -17,6 +17,8 @@ import com.ahsash.elderassist.guidance.GuidanceTask
 import com.ahsash.elderassist.guidance.LostRescueResult
 import com.ahsash.elderassist.guidance.LostRescuer
 import com.ahsash.elderassist.guidance.NoOpLostRescuer
+import com.ahsash.elderassist.guidance.ScamGuard
+import com.ahsash.elderassist.guidance.ScamPauseThrottle
 import com.ahsash.elderassist.guidance.ScreenElement
 import com.ahsash.elderassist.guidance.matches
 import com.ahsash.elderassist.guidance.resolveClickableTarget
@@ -31,7 +33,8 @@ import com.ahsash.elderassist.speech.VoiceTaskRecognizer
 /**
  * Reads whatever app is in front (any package -- never restricted), drives a
  * [GuidanceEngine] session against it, and renders the result as an overlay
- * + speech. Never taps anything; only points.
+ * + speech. It only points, except when the person explicitly asks Help to tap or type
+ * for them, and anything consequential needs a spoken "yes" first.
  */
 class GuidanceAccessibilityService : AccessibilityService() {
 
@@ -50,6 +53,9 @@ class GuidanceAccessibilityService : AccessibilityService() {
     private var lostRescuer: LostRescuer = NoOpLostRescuer
     private var lostRescueAttempted = false
     private var lastKnownStepIndex = 0
+
+    private val scamThrottle = ScamPauseThrottle()
+    private var scamPauseUntilMillis = 0L
 
     private val helpService = OpenAiHelpService(BuildConfig.OPENAI_API_KEY)
     private lateinit var helpRecognizer: VoiceTaskRecognizer
@@ -178,6 +184,16 @@ class GuidanceAccessibilityService : AccessibilityService() {
             CaptureLogger.dump(this, currentPackage, elements)
         }
 
+        // Scam pause runs in EVERY app, with or without an active task, before anything else.
+        if (FeatureFlags.scamPauseEnabled && currentPackage != packageName) {
+            val warning = ScamGuard.check(currentPackage, elements)
+            if (warning != null && scamThrottle.shouldShow(warning, now())) {
+                showScamPause(warning.message)
+                return
+            }
+        }
+        if (now() < scamPauseUntilMillis) return // let the pause stay on screen for a moment
+
         val task = activeTask ?: return
 
         // No exemption for our own package here: rootInActiveWindow always reflects whichever
@@ -216,6 +232,7 @@ class GuidanceAccessibilityService : AccessibilityService() {
      * index change, or reaching Finished, counts as real progress here.
      */
     private fun renderIfNotInHelpMode() {
+        if (now() < scamPauseUntilMillis) return // a scam pause banner is showing; don't cover it
         if (helpModeActive) {
             val capturedIndex = helpModeCapturedState?.let { stepIndexOf(it) }
             val currentState = engine.state.value
@@ -458,6 +475,20 @@ class GuidanceAccessibilityService : AccessibilityService() {
         if (::helpRecognizer.isInitialized) helpRecognizer.destroy()
     }
 
+    private fun showScamPause(message: String) {
+        Log.i(TAG, "scam pause shown")
+        scamPauseUntilMillis = now() + SCAM_PAUSE_MS
+        overlay.showScamPause(message)
+        lastSpokenKey = "scam:$message"
+        speech.speak(message)
+        handler.postDelayed({
+            if (now() < scamPauseUntilMillis) return@postDelayed
+            // Clear the banner, then let a fresh walk decide what (if anything) to show now.
+            overlay.hide()
+            performWalk()
+        }, SCAM_PAUSE_MS + 50)
+    }
+
     private fun speakOnce(key: String, text: String) {
         if (lastSpokenKey == key) return
         lastSpokenKey = key
@@ -471,6 +502,7 @@ class GuidanceAccessibilityService : AccessibilityService() {
         private const val DEBOUNCE_MS = 300L
         private const val MAX_DEBOUNCE_WAIT_MS = 1_000L
         private const val TICK_MS = 2_000L
+        private const val SCAM_PAUSE_MS = 12_000L
 
         @Volatile
         var instance: GuidanceAccessibilityService? = null

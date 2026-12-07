@@ -51,7 +51,10 @@ package com.ahsash.elderassist.guidance
  * the engine gets stuck re-matching step N forever and never reaches N+1 --
  * not a crash, just silently stuck one step early. Hit this repeatedly while
  * building earlier versions of this file (Wi-Fi's toggle text, Mediclinic's
- * "Continue"); see git history if you want the details.
+ * "Continue"); see git history if you want the details. The fix, when you
+ * can't find a unique label, is GuidanceStep.notWhenScreenShows /
+ * onlyWhenScreenShows: tell the step which screen it belongs to (see
+ * connectToWifi below).
  *
  * ---------------------------------------------------------------------
  * bookUberRide -- FULLY VERIFIED from a real Capture Mode dump of
@@ -149,5 +152,89 @@ object Tasks {
         ),
     )
 
-    val allTasks: List<GuidanceTask> = listOf(bookUberRide)
+    // -----------------------------------------------------------------------------------------
+    // Settings tasks. Labels marked "verified" were read from a real Capture Mode dump of
+    // com.android.settings on a Samsung (One UI) phone. Labels marked "unverified" are reasonable
+    // fallbacks for other phones that we have NOT yet seen in a dump -- check them on a device.
+    // Both tasks use onlyWhenScreenShows/notWhenScreenShows because Settings repeats the same
+    // label on consecutive screens (the trap described in the header comment).
+    // -----------------------------------------------------------------------------------------
+    private const val SETTINGS_PACKAGE = "com.android.settings"
+
+    // Seen on the Wi-Fi screen itself (verified), never on the Connections list.
+    private val onWifiScreen = listOf(
+        Matcher.TextEquals("Available networks"), // verified (Wi-Fi on)
+        Matcher.TextContains("To see available networks"), // verified (Wi-Fi off)
+        Matcher.ContentDescContains("Scan QR code"), // verified
+    )
+
+    val connectToWifi = GuidanceTask(
+        id = "connect_wifi",
+        title = "Connect to Wi-Fi",
+        targetPackage = SETTINGS_PACKAGE,
+        examples = listOf(
+            "connect to wifi", "join wifi", "wifi", "internet is not working", "get on the internet",
+            "connect to the internet", "wireless",
+        ),
+        steps = listOf(
+            GuidanceStep(
+                instruction = "Tap Connections.",
+                matchers = listOf(
+                    // The row's summary line, not its title: "Connections" is also the title of
+                    // the next screen, which would keep the engine stuck on this step.
+                    Matcher.TextContains("Wi-Fi  •  Bluetooth"), // verified
+                    Matcher.TextEquals("Network & internet"), // unverified: stock Android label
+                ),
+                scrollHint = "Scroll up to the top of Settings.",
+            ),
+            GuidanceStep(
+                instruction = "Tap Wi-Fi.",
+                matchers = listOf(Matcher.TextEquals("Wi-Fi")), // verified
+                notWhenScreenShows = onWifiScreen,
+            ),
+            GuidanceStep(
+                instruction = "Wi-Fi is off. Tap the switch at the top to turn it on.",
+                matchers = listOf(Matcher.TextEquals("Wi-Fi")), // verified: the clickable switch bar
+                onlyWhenScreenShows = listOf(Matcher.TextContains("To see available networks")), // verified
+                optional = true,
+            ),
+            GuidanceStep(
+                instruction = "Tap the name of your Wi-Fi network in the list, then type the password if it asks.",
+                matchers = listOf(Matcher.TextEquals("Available networks")), // verified
+                scrollHint = "Scroll down to see more networks.",
+            ),
+        ),
+    )
+
+    val makeTextBigger = GuidanceTask(
+        id = "make_text_bigger",
+        title = "Make the text bigger",
+        targetPackage = SETTINGS_PACKAGE,
+        examples = listOf(
+            "make the text bigger", "bigger text", "bigger letters", "font size", "i cant read the screen",
+            "the writing is too small", "make words larger",
+        ),
+        steps = listOf(
+            GuidanceStep(
+                instruction = "Tap Display.",
+                matchers = listOf(
+                    // Summary line again, because "Display" is also the next screen's title.
+                    Matcher.TextContains("Brightness  •  Eye comfort shield"), // verified
+                    Matcher.TextEquals("Display"), // fallback; only safe on the first screen
+                ),
+                scrollHint = "Scroll down a little to find Display.",
+            ),
+            GuidanceStep(
+                instruction = "Tap Font size and style, then drag the Font size slider to the right.",
+                matchers = listOf(
+                    Matcher.TextEquals("Font size and style"), // unverified: One UI label, below where our dump stopped
+                    Matcher.TextEquals("Display size and text"), // unverified: stock Android label
+                    Matcher.TextEquals("Font size"), // unverified: older Android label
+                ),
+                scrollHint = "Scroll down. It's below Brightness and Dark mode.",
+            ),
+        ),
+    )
+
+    val allTasks: List<GuidanceTask> = listOf(bookUberRide, connectToWifi, makeTextBigger)
 }

@@ -11,4 +11,7 @@ object FeatureFlags {
 
     /** Mic button in the launcher for picking a task by voice instead of tapping a card. */
     var voiceTaskSelectionEnabled: Boolean = true
+
+    /** Calm on-device warning when a screen matches a common phone-scam pattern (see ScamGuard). */
+    var scamPauseEnabled: Boolean = true
 }
