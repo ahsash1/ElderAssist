@@ -21,3 +21,8 @@ node_modules/
 # Device capture dumps and local run logs
 guidance_capture.txt
 run_*.log
+
+# Secrets: API keys live here, never in git (see .env.example)
+.env
+.env.*
+!.env.example

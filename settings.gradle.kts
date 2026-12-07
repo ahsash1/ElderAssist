@@ -1,4 +1,4 @@
-rootProject.name = "KotlinProject"
+rootProject.name = "ElderAssist"
 
 pluginManagement {
     repositories {
@@ -32,5 +32,4 @@ plugins {
 }
 
 include(":androidApp")
-include(":desktopApp")
 include(":shared")
