@@ -140,7 +140,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--ring); outl
 .banner .kicker { display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; opacity: .85; margin-bottom: 2px; }
 .banner button { margin-top: 8px; background: #fff; color: #111; border: 0; border-radius: 8px; padding: 6px 12px; font-weight: 700; pointer-events: auto; }
 .help-fab {
-  position: absolute; right: 20px; bottom: 150px; z-index: 6; width: 64px; height: 64px; border-radius: 50%;
+  position: absolute; right: 20px; bottom: 236px; z-index: 6; width: 64px; height: 64px; border-radius: 50%;
   background: #512da8; color: #fff; border: 3px solid #fff; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,.35);
 }
 .sheet {
