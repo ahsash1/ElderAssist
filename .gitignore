@@ -29,3 +29,7 @@ run_*.log
 
 # Built web demo (CI builds it for GitHub Pages)
 webDemo/dist/
+
+# Hackathon visuals (sources + rendered images) are kept in git
+!frontier26/build/
+!frontier26/spark/build/

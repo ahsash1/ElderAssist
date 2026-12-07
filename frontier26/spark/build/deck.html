@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>HerdAhead deck</title>
+<style>
+  :root{
+    --bg:#FBF8F3; --ink:#1B1F24; --muted:#5A5F68; --line:#E2DCD0; --card:#FFFFFF; --soft:#F4F1EA;
+    --red:#C62828; --redSoft:#FDECEA; --green:#2E7D32; --greenSoft:#EEF6EE; --amber:#C77700; --amberSoft:#FFF4E5; --forest:#3E5A2E;
+  }
+  @page { size: 1920px 1080px; margin: 0; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg)}
+  body{font-family:Inter,'DejaVu Sans',sans-serif;color:var(--ink)}
+  .slide{position:relative;width:1920px;height:1080px;padding:84px 110px 90px;overflow:hidden;page-break-after:always;background:var(--bg)}
+  .kicker{font-size:24px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--green);margin-bottom:18px}
+  h1{font-size:62px;line-height:1.08;font-weight:800;letter-spacing:-1px;max-width:1650px}
+  h2{font-size:34px;font-weight:700;line-height:1.2}
+  p,li{font-size:29px;line-height:1.4}
+  .muted{color:var(--muted)}
+  .foot{position:absolute;left:110px;right:110px;bottom:34px;display:flex;justify-content:space-between;font-size:17px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:30px 34px}
+  .grid{display:grid;gap:28px}
+  .num{font-size:92px;font-weight:800;letter-spacing:-2px;line-height:1}
+  .src{font-size:19px;color:var(--muted);margin-top:12px}
+  table{border-collapse:collapse;width:100%}
+  th,td{text-align:left;padding:13px 14px;border-bottom:2px solid var(--line);font-size:22px;line-height:1.28;vertical-align:top}
+  th{font-size:18px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:700}
+  .yes{color:var(--green);font-weight:800}
+  .no{color:var(--red);font-weight:700}
+  .q{color:#8A8F98}
+  .step{display:flex;gap:22px;align-items:flex-start}
+  .badge{flex:none;width:58px;height:58px;border-radius:50%;background:var(--green);color:#fff;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .bar{height:34px;border-radius:8px;background:var(--red)}
+</style></head>
+<body>
+
+<!-- 1 TITLE -->
+<section class="slide" style="padding-top:80px">
+  <div class="kicker">FRONTIER//26 · SPARK Ideathon</div>
+  <div style="font-size:120px;font-weight:800;letter-spacing:-3px;line-height:1">HerdAhead</div>
+  <div style="font-size:62px;font-weight:800;color:var(--green);margin:20px 0 30px;letter-spacing:-1px">Warn the village the herd is walking toward.</div>
+  <p style="font-size:34px;max-width:1500px">Open camera nodes + residents' missed-call reports → one live herd track → a local-language call, SMS or beacon <b>only for the hamlets ahead</b>, then "all clear".</p>
+  <img src="mockups.png" style="width:1050px;margin:26px auto 0;display:block" alt="Mockups: voice call, SMS, missed-call report, LED beacon">
+  <div class="foot"><span>[Team name] · [Member names] · Illustrative mockups; place names invented.</span><span>1</span></div>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="slide">
+  <div class="kicker">The problem</div>
+  <h1>Elephant encounters kill more than one person a day in India.</h1>
+  <div class="grid" style="grid-template-columns:1.05fr 1fr;margin-top:50px;gap:60px">
+    <div>
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <div class="card" style="border-color:var(--red)"><div class="num" style="color:var(--red)">2,841</div><p style="margin-top:14px">people killed by elephants, 2019-20 to 2023-24 (a minimum)</p><div class="src">MoEFCC reply to Lok Sabha, 2024 [1]</div></div>
+        <div class="card"><div class="num">1,765</div><p style="margin-top:14px">elephants dead since 2009-10; <b>67% electrocuted</b>, 16% hit by trains</p><div class="src">RTI reply via PTI, 2026 [2]</div></div>
+      </div>
+      <div class="card" style="margin-top:28px"><p><b>Karnataka, 2019–21:</b> ~35,000 crop raids, 50+ deaths, ~USD 4.1M compensation [3]</p></div>
+      <p style="margin-top:28px">Most deaths happen in ordinary moments: <b>walking to work at dawn, cycling home at dusk.</b> A warning that's minutes early changes the route.</p>
+    </div>
+    <div class="card">
+      <h2 style="margin-bottom:24px">Deaths by state, 5 years [1]</h2>
+      <div style="display:grid;grid-template-columns:200px 1fr 80px;gap:18px 16px;align-items:center;font-size:26px">
+        <span>Odisha</span><div class="bar" style="width:100%"></div><b>624</b>
+        <span>Jharkhand</span><div class="bar" style="width:76%"></div><b>474</b>
+        <span>West Bengal</span><div class="bar" style="width:70%"></div><b>436</b>
+        <span>Assam</span><div class="bar" style="width:61%"></div><b>383</b>
+      </div>
+      <p class="muted" style="font-size:22px;margin-top:26px">Chhattisgarh, Tamil Nadu and Karnataka also lose dozens a year. Ex gratia per death was raised to ₹10 lakh in Dec 2023 [1].</p>
+    </div>
+  </div>
+  <div class="foot"><span>[1] PIB release 2035046 (Annexure I; Kerala listed separately: 114) · [2] ThePrint/PTI · [3] Muliya et al., Front. Conserv. Sci. 2025</span><span>2</span></div>
+</section>
+
+<!-- 3 WHAT WORKS + GAP -->
+<section class="slide">
+  <div class="kicker">What already works, and the gap</div>
+  <h1>Early warning is proven. But it relies on spotters, reaches officials first, and gets ignored.</h1>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:46px;gap:24px">
+    <div class="card"><h2>Valparai, TN</h2><p style="font-size:24px;margin-top:10px">SMS, TV and LED beacons from human spotters. Deaths fell from <b>~3 to ~1 a year</b> [4].</p></div>
+    <div class="card"><h2>Hassan, KA</h2><p style="font-size:24px;margin-top:10px">SMS + <b>voice calls in Kannada</b>, 35,000+ numbers. Yet <b>2 deaths in 2018: alerts ignored</b> [4].</p></div>
+    <div class="card"><h2>TrailGuard AI, WB</h2><p style="font-size:24px;margin-top:10px">AI cameras. Response time <b>1–5 h → 18 min</b>; no deaths near cameras in the pilot [5].</p></div>
+    <div class="card"><h2>Collars, KA</h2><p style="font-size:24px;margin-top:10px">25 satellite collars feed alerts. Efficacy assessment "<b>is pending</b>" [3].</p></div>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:40px;gap:24px">
+    <div class="card" style="background:var(--redSoft);border-color:var(--red)"><h2>① Spotters miss things</h2><p style="font-size:24px;margin-top:8px">Night, thick cover, nobody watching.</p></div>
+    <div class="card" style="background:var(--redSoft);border-color:var(--red)"><h2>② Cameras alert officials</h2><p style="font-size:24px;margin-top:8px">Specialised systems; railway cameras protect trains, not villages [7].</p></div>
+    <div class="card" style="background:var(--redSoft);border-color:var(--red)"><h2>③ Alert fatigue</h2><p style="font-size:24px;margin-top:8px">"Elephants in the area" every day teaches people to tune out.</p></div>
+  </div>
+  <div class="foot"><span>[3] Muliya et al. 2025 · [4] Mongabay India, 5 Mar 2019 · [5] JICA DX Lab · [7] IndiaAI</span><span>3</span></div>
+</section>
+
+<!-- 4 SOLUTION -->
+<section class="slide">
+  <div class="kicker">The solution</div>
+  <h1>HerdAhead: see, hear, track, warn ahead, all clear, learn.</h1>
+  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:50px;gap:34px 70px">
+    <div class="step"><div class="badge">1</div><div><h2>See</h2><p style="font-size:25px">Solar camera nodes at crossings run MegaDetector → SpeciesNet on-device. <b>Person images deleted on the node.</b></p></div></div>
+    <div class="step"><div class="badge">4</div><div><h2>Warn ahead</h2><p style="font-size:25px">Only hamlets in the herd's path get a <b>voice call in the local language</b>, SMS and beacon, with an arrival band.</p></div></div>
+    <div class="step"><div class="badge">2</div><div><h2>Hear</h2><p style="font-size:25px">Residents report with <b>one missed call</b> to their hamlet's number: free, any phone, no reading.</p></div></div>
+    <div class="step"><div class="badge">5</div><div><h2>All clear</h2><p style="font-size:25px">When the herd has passed, the same hamlets hear "all clear". Alerts end, so the next one matters.</p></div></div>
+    <div class="step"><div class="badge">3</div><div><h2>Track</h2><p style="font-size:25px">Camera + people sightings fuse into one track: where, how many, <b>which way</b>.</p></div></div>
+    <div class="step"><div class="badge">6</div><div><h2>Learn</h2><p style="font-size:25px">"Press 1 if you saw elephants, 2 if you didn't" measures false alarms per node and hamlet.</p></div></div>
+  </div>
+  <div class="foot"><span>Adds to existing alert networks. Never replaces them.</span><span>4</span></div>
+</section>
+
+<!-- 5 ARCHITECTURE -->
+<section class="slide" style="padding-top:64px">
+  <div class="kicker">How it works</div>
+  <h1 style="font-size:50px">Simple, auditable rules on top of proven open-source parts.</h1>
+  <img src="diagram.png" style="height:780px;margin:24px auto 0;display:block" alt="HerdAhead architecture and alert flow">
+  <div class="foot"><span>All components are named open-source projects (licences on slide 9).</span><span>5</span></div>
+</section>
+
+<!-- 6 RESPONSE MAP -->
+<section class="slide" style="padding-top:64px">
+  <div class="kicker">For the rapid response team</div>
+  <h1 style="font-size:50px">A live map: the track, the predicted path, who was warned, who replied.</h1>
+  <img src="dashboard.png" style="height:800px;margin:22px auto 0;display:block;border-radius:18px" alt="Response team map mockup">
+  <div class="foot"><span>Illustrative mockup. Places and numbers are invented.</span><span>6</span></div>
+</section>
+
+<!-- 7 ORIGINALITY -->
+<section class="slide" style="padding-top:64px">
+  <div class="kicker">Originality</div>
+  <h1 style="font-size:50px">Every part is proven. The combination, and three design choices, are new.</h1>
+  <table style="margin-top:30px">
+    <tr><th style="width:24%"></th><th>Detects</th><th>Alerts</th><th>Heading</th><th>Path-only alerts</th><th>All clear</th><th>Resident feedback</th><th>Open</th></tr>
+    <tr><td><b>Valparai EIN</b></td><td>Spotters</td><td>Residents</td><td class="q">partly</td><td class="q">~radius</td><td class="q">?</td><td class="no">No</td><td class="q">n/a</td></tr>
+    <tr><td><b>Hassan</b></td><td>Spotters</td><td>Residents</td><td class="q">?</td><td class="no">No</td><td class="q">?</td><td class="no">No</td><td class="q">Govt</td></tr>
+    <tr><td><b>Karnataka collars</b></td><td>Collars</td><td>Teams + people</td><td class="yes">Yes</td><td class="q">partly</td><td class="q">?</td><td class="no">No</td><td class="no">No</td></tr>
+    <tr><td><b>TrailGuard AI</b></td><td>Cameras</td><td>Officers + people</td><td class="q">camera spot</td><td class="no">No</td><td class="q">?</td><td class="no">No</td><td class="q">RESOLVE</td></tr>
+    <tr><td><b>HaatiApp</b></td><td>Tracking + reports</td><td>App users</td><td class="q">?</td><td class="q">proximity</td><td class="q">?</td><td class="q">reports</td><td class="q">?</td></tr>
+    <tr><td><b>EarthRanger (Malawi)</b></td><td>Collars</td><td>Rangers + units</td><td class="yes">Yes</td><td class="q">geofence</td><td class="q">?</td><td class="no">No</td><td class="q">?</td></tr>
+    <tr style="background:var(--greenSoft)"><td><b>HerdAhead</b></td><td class="yes">Cameras + people</td><td class="yes">Hamlets ahead</td><td class="yes">Yes + ETA</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Press 1 / 2</td><td class="yes">MIT/Apache/GPL</td></tr>
+  </table>
+  <p style="margin-top:26px;font-size:25px">"?" = we couldn't confirm it from a public source. Sources and full table in the proposal.</p>
+  <div class="foot"><span>We don't claim AI cameras, SMS, voice alerts or beacons as new. They're proven, and we build on them.</span><span>7</span></div>
+</section>
+
+<!-- 8 WHY PATH-AWARE -->
+<section class="slide">
+  <div class="kicker">The core idea</div>
+  <h1>Fewer, sharper alerts are more likely to be believed.</h1>
+  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:56px;gap:50px">
+    <div class="card"><h2 style="color:var(--muted)">Today: radius alert</h2><p style="margin-top:16px">"Elephants in the area."<br>Everyone within a few km, often every day.<br>No end time.</p><p class="muted" style="margin-top:18px;font-size:24px">Hassan, 2018: two people died after ignoring alerts [4].</p></div>
+    <div class="card" style="border-color:var(--green);background:var(--greenSoft)"><h2 style="color:var(--green)">HerdAhead: path alert</h2><p style="margin-top:16px">"About 6, <b>moving toward Kallar</b>. May reach the <b>school road in ~30 min</b>."<br>Only hamlets ahead. Then <b>"all clear"</b>.</p><p class="muted" style="margin-top:18px;font-size:24px">With only one sighting there's no heading, so it falls back to a radius alert. Never worse than today.</p></div>
+  </div>
+  <p style="margin-top:46px">And because every call asks <b>"did you see them?"</b>, we can measure whether alerts are trusted, the evaluation current systems say is missing [3].</p>
+  <div class="foot"><span>Hypothesis to test in the pilot, not a result.</span><span>8</span></div>
+</section>
+
+<!-- 9 FEASIBILITY -->
+<section class="slide" style="padding-top:70px">
+  <div class="kicker">Feasibility</div>
+  <h1 style="font-size:54px">Built from open parts that already run in the field.</h1>
+  <div class="grid" style="grid-template-columns:1.25fr 1fr;margin-top:36px;gap:50px">
+    <table>
+      <tr><th>Layer</th><th>Component</th><th>Licence</th></tr>
+      <tr><td>Detect</td><td>MegaDetector → SpeciesNet [8, 11]</td><td>MIT / Apache-2.0</td></tr>
+      <tr><td>Node</td><td>SPARROWmini: Pi Zero 2 W, solar, XBee mesh (≈10 km open terrain) [9]</td><td>MIT incl. BOM</td></tr>
+      <tr><td>Gateway</td><td>SPARROW hub: 4G or LEO satellite [10]</td><td>MIT</td></tr>
+      <tr><td>Calls</td><td>Asterisk: voice alerts, missed-call reports</td><td>GPL-2.0</td></tr>
+      <tr><td>Map</td><td>OpenStreetMap paths and hamlets</td><td>ODbL</td></tr>
+      <tr><td>Tracker</td><td>Our rules engine (Python + DB)</td><td>MIT</td></tr>
+    </table>
+    <div>
+      <div class="card"><h2>Rollout</h2>
+        <p style="font-size:24px;margin-top:10px"><b>1 · Desk pilot (0–3 mo):</b> replay a partner's historic sighting logs. Would path alerts have warned the right hamlets?</p>
+        <p style="font-size:24px;margin-top:10px"><b>2 · Field pilot (3–12 mo):</b> ~10 nodes beside the existing alert system, with gram sabha consent.</p>
+        <p style="font-size:24px;margin-top:10px"><b>3 · Scale:</b> open setup guide for forest divisions.</p>
+      </div>
+      <div class="card" style="margin-top:22px"><h2>Cost, honestly</h2><p style="font-size:23px;margin-top:8px">Software is free. Pi prices rose in 2026 [17], so we price a full kit with a supplier before quoting. Path-only alerts mean <b>fewer paid calls and SMS</b>.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>[8] Beery et al. 2019 · [9] SPARROWmini · [10] SPARROW · [11] SpeciesNet · [17] Raspberry Pi, Feb 2026</span><span>9</span></div>
+</section>
+
+<!-- 10 IMPACT -->
+<section class="slide">
+  <div class="kicker">Impact and measurement</div>
+  <h1>Fewer surprise encounters, for people and for elephants.</h1>
+  <table style="margin-top:44px">
+    <tr><th>Measure</th><th>How</th><th>Target direction</th></tr>
+    <tr><td><b>Deaths and injuries</b> vs. comparable villages</td><td>Forest department records</td><td class="yes">↓</td></tr>
+    <tr><td><b>Warning lead time</b></td><td>Alert time vs. herd arrival</td><td class="yes">↑</td></tr>
+    <tr><td><b>False-alarm rate</b></td><td>Press-2 replies ÷ all replies, per node and hamlet</td><td class="yes">↓</td></tr>
+    <tr><td><b>Alerts per person per week</b></td><td>System logs vs. radius alerts</td><td class="yes">↓</td></tr>
+    <tr><td><b>Trust</b>: will you act on the next alert?</td><td>Short surveys, start and 6 months</td><td class="yes">↑</td></tr>
+    <tr><td><b>Response time</b></td><td>Alert → team on site (baseline 1–5 h in West Bengal [5])</td><td class="yes">↓</td></tr>
+  </table>
+  <div class="foot"><span>These are hypotheses to test, not results.</span><span>10</span></div>
+</section>
+
+<!-- 11 RISKS -->
+<section class="slide" style="padding-top:70px">
+  <div class="kicker">Risks and ethics</div>
+  <h1 style="font-size:54px">Privacy, safety and community consent come first.</h1>
+  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:40px;gap:26px 40px">
+    <div class="card"><h2>Cameras see people</h2><p style="font-size:24px;margin-top:8px">Person detections are deleted on the node and never stored or sent. Cameras face crossings, not homes. Placement is agreed with the gram sabha.</p></div>
+    <div class="card"><h2>Poachers could use locations</h2><p style="font-size:24px;margin-top:8px">Exact positions go to the response team only. Residents hear a landmark and direction.</p></div>
+    <div class="card"><h2>Missed herds and false alarms</h2><p style="font-size:24px;margin-top:8px">Adds to existing networks, falls back to radius alerts, two-stage detection, per-node feedback.</p></div>
+    <div class="card"><h2>"No call means safe"</h2><p style="font-size:24px;margin-top:8px">Every message and training says: <b>no alert does not mean no elephants.</b></p></div>
+    <div class="card"><h2>Phone numbers</h2><p style="font-size:24px;margin-top:8px">Opt-in and opt-out by missed call, held by the local forest division or NGO, never shared.</p></div>
+    <div class="card"><h2>Radios, power, theft</h2><p style="font-size:24px;margin-top:8px">India-approved bands, solar + battery, satellite where there's no network, nodes on community-chosen land.</p></div>
+  </div>
+  <div class="foot"><span></span><span>11</span></div>
+</section>
+
+<!-- 12 ROADMAP + CLOSE -->
+<section class="slide">
+  <div class="kicker">Roadmap</div>
+  <h1>From a desk pilot to an open toolkit for forest divisions.</h1>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:50px;gap:24px">
+    <div class="card"><h2>0–3 mo</h2><p style="font-size:24px;margin-top:8px">Tracker prototype; replay historic sightings; one node on the bench (elephant in, alert out, person image discarded)</p></div>
+    <div class="card"><h2>3–12 mo</h2><p style="font-size:24px;margin-top:8px">Field pilot with a forest division or NGO, alongside their alerts</p></div>
+    <div class="card"><h2>12–18 mo</h2><p style="font-size:24px;margin-top:8px">Evaluate, publish results and the open setup guide</p></div>
+    <div class="card"><h2>Later</h2><p style="font-size:24px;margin-top:8px">Other species (bears, big cats) via SpeciesNet; other countries</p></div>
+  </div>
+  <div style="margin-top:70px;font-size:64px;font-weight:800;letter-spacing:-1px">HerdAhead: <span style="color:var(--green)">warn the right village, at the right time, then say "all clear".</span></div>
+  <div class="foot"><span>AI assistance: Claude Code helped research sources and draft the proposal, diagram, mockups and slides. The team chose the idea and reviewed every claim.</span><span>12</span></div>
+</section>
+
+<!-- REFERENCES -->
+<section class="slide" style="padding-top:64px">
+  <div class="kicker">Appendix</div>
+  <h1 style="font-size:46px">References</h1>
+  <ol style="columns:2;column-gap:60px;margin:26px 0 0 30px;font-size:18px;line-height:1.38">
+    <li style="font-size:18px">MoEFCC. Lok Sabha written reply, 22 Jul 2024, Annexure I. PIB release 2035046.</li>
+    <li style="font-size:18px">PTI via ThePrint. Electrocution, train hits, poaching and poisoning behind 1,765 elephant deaths since 2009: RTI reply. Nov 2026.</li>
+    <li style="font-size:18px">Muliya, Kolipakam, … Qureshi. Satellite-telemetry and mass communication based early warning system for human-elephant coexistence in Southern India's agroforestry landscapes. Front. Conserv. Sci. 6, 2025.</li>
+    <li style="font-size:18px">Sridharan, V. Ping! Elephants ahead: reducing human-elephant conflict, one SMS at a time. Mongabay India, 5 Mar 2019.</li>
+    <li style="font-size:18px">JICA DX Lab. TrailGuard AI proof of concept with the West Bengal Forest Department, 2023–24.</li>
+    <li style="font-size:18px">RESOLVE. Supporting coexistence through real-time intelligence: a collaboration in West Bengal.</li>
+    <li style="font-size:18px">IndiaAI. Tamil Nadu officially launches AI to prevent elephant death on railway tracks.</li>
+    <li style="font-size:18px">Beery, Morris &amp; Yang. Efficient pipeline for camera trap image review. arXiv:1907.06772 (MegaDetector).</li>
+    <li style="font-size:18px">Microsoft AI for Good Lab. SPARROWmini (MIT). github.com/microsoft/SPARROWmini</li>
+    <li style="font-size:18px">Microsoft AI for Good Lab. SPARROW. github.com/microsoft/SPARROW; Hernandez et al., Pytorch-Wildlife, arXiv:2405.12930.</li>
+    <li style="font-size:18px">Gadot et al. To crop or not to crop… IET Computer Vision 18(8), 2024 (SpeciesNet, github.com/google/cameratrapai).</li>
+    <li style="font-size:18px">Amrita Vishwa Vidyapeetham. ElephantWatch: AI-enhanced elephant detection system.</li>
+    <li style="font-size:18px">IFAW. How an app is helping keep people and elephants safe (EarthRanger, Malawi).</li>
+    <li style="font-size:18px">Asterisk open-source telephony (GPL-2.0). asterisk.org</li>
+    <li style="font-size:18px">Meshtastic (GPL-3.0). meshtastic.org</li>
+    <li style="font-size:18px">OpenStreetMap contributors (ODbL).</li>
+    <li style="font-size:18px">Raspberry Pi Ltd. More memory-driven price rises. Feb 2026.</li>
+    <li style="font-size:18px">CNBC via NBC DFW. India launches app to lower deaths caused by wild elephants (HaatiApp). 13 Aug 2024.</li>
+    <li style="font-size:18px">National Geographic. Text messages prevent deaths by elephants in India.</li>
+  </ol>
+  <div class="foot"><span>Full URLs in the proposal PDF.</span><span>13</span></div>
+</section>
+
+</body></html>

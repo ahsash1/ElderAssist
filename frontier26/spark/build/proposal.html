@@ -1,0 +1,404 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="../"><title>HerdAhead proposal</title><style>
+@page { size: A4; margin: 18mm 17mm 20mm; }
+body { font-family: Inter, 'DejaVu Sans', sans-serif; color: #1B1F24; font-size: 10.4pt; line-height: 1.5; }
+h1 { font-size: 26pt; margin: 0 0 6pt; letter-spacing: -.5px; }
+h1 + p strong { font-size: 12.5pt; color: #E8590C; }
+h2 { font-size: 15pt; margin: 22pt 0 6pt; padding-top: 6pt; border-top: 2px solid #E2DCD0; break-after: avoid; }
+h3 { font-size: 12pt; margin: 14pt 0 4pt; break-after: avoid; }
+p, li { margin: 0 0 6pt; }
+a { color: #1565C0; text-decoration: none; word-break: break-all; }
+blockquote { margin: 8pt 0; padding: 6pt 12pt; background: #FFF1E7; border-left: 4px solid #E8590C; color: #3A3F47; }
+table { border-collapse: collapse; width: 100%; margin: 8pt 0 10pt; font-size: 9pt; break-inside: auto; }
+th, td { border: 1px solid #D9D3C7; padding: 4pt 6pt; vertical-align: top; text-align: left; }
+th { background: #F4F1EA; }
+tr { break-inside: avoid; }
+img { width: 100%; margin: 6pt 0 2pt; break-inside: avoid; }
+p:has(img) + p em { color: #5A5F68; font-size: 9pt; }
+code { font-size: 9pt; background: #F4F1EA; padding: 0 3px; border-radius: 3px; }
+hr { border: 0; border-top: 1px solid #E2DCD0; margin: 10pt 0; }
+ol li { margin-bottom: 3pt; font-size: 9.2pt; }
+</style></head><body><h1>HerdAhead: warn the village the herd is walking toward</h1>
+<p><strong>Open, low-cost camera nodes and residents' one-tap reports are fused into a live herd track. Only the hamlets <em>ahead</em> of the herd get a local-language voice call, SMS or beacon with a direction and a rough arrival time. Each alert asks "did you see them?", so the system learns which alerts to trust.</strong></p>
+<p>FRONTIER//26 · SPARK (Ideathon) track · [Team name]</p>
+<blockquote>
+<p>Every statistic below comes from a numbered source in the References section. Where we couldn't verify a number, such as hardware prices today, we say so instead of guessing. HerdAhead is a proposal: nothing here has been deployed.</p>
+</blockquote>
+<hr />
+<h2>1. The problem</h2>
+<p><strong>Elephant encounters kill more than one person a day in India.</strong> India's environment ministry told Parliament that elephants killed <strong>2,841 people in the five years from 2019-20 to 2023-24</strong>. That is 2,727 in the states listed together plus 114 in Kerala, listed separately. Some states have unreported years, so the real total is higher [1].</p>
+<ul>
+<li>Deaths are concentrated in a few states:</li>
+<li>Odisha 624</li>
+<li>Jharkhand 474</li>
+<li>West Bengal 436</li>
+<li>Assam 383</li>
+<li>Chhattisgarh, Tamil Nadu and Karnataka also had dozens of deaths every year [1].</li>
+<li>The government raised compensation for a death to ₹10 lakh in December 2023, and recommends rapid response teams [1].</li>
+</ul>
+<p><strong>The elephants lose too.</strong> An RTI reply counted 1,765 elephant deaths between 2009-10 and 2025-26 [2]:
+- electrocution 67%
+- train hits 16%
+- poaching 13%
+- poisoning 5%</p>
+<p>Electrified fences and poisoning are often how people defend crops, so every encounter that's avoided protects both sides.</p>
+<p><strong>The damage is broader than deaths.</strong> In Karnataka alone, 2019–2021 saw about <strong>35,000 crop-raiding incidents</strong> and over <strong>50 deaths</strong>, and about <strong>USD 4.1 million</strong> was paid in compensation [3].</p>
+<p><strong>Most deaths happen in ordinary moments:</strong> walking to work at dawn, going to the toilet at night, cycling home past a plantation. Many of these people would have changed route or stayed inside if they'd known a herd was close and heading their way.</p>
+<h3>Who it affects</h3>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>How the problem shows up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Villagers and plantation workers</strong> at the forest edge</td>
+<td>Walk or cycle through elephant paths at dawn and dusk; often have only a basic phone; may not read SMS comfortably</td>
+</tr>
+<tr>
+<td><strong>Forest department rapid response teams</strong></td>
+<td>Have to know where a herd is <em>now</em> to move people and guide the herd; hours of delay cost lives [5]</td>
+</tr>
+<tr>
+<td><strong>Families of victims and farmers</strong></td>
+<td>Loss of life, crops and homes; compensation claims</td>
+</tr>
+<tr>
+<td><strong>The elephants</strong></td>
+<td>Retaliation, electrocution and poisoning [2]</td>
+</tr>
+</tbody>
+</table>
+<h2>2. What already works, and the gap</h2>
+<p>Early warning is <strong>proven</strong> in India:</p>
+<ul>
+<li><strong>Valparai, Tamil Nadu.</strong> Nature Conservation Foundation's Elephant Information Network sends SMS alerts, TV crawls and red LED beacons, all based on human spotters. Mongabay reports that average annual deaths fell from three to one [4].</li>
+<li><strong>Hassan, Karnataka (copied from Valparai, launched 2017).</strong></li>
+<li>Sends SMS alerts, <strong>automated voice calls in Kannada</strong>, LED lights and WhatsApp alerts to more than 35,000 registered numbers [4].</li>
+<li>Before the system, about five people a year were killed [4].</li>
+<li><strong>Two people still died in 2018</strong>, and officials said the victims had <strong>ignored the alerts</strong> [4].</li>
+<li><strong>TrailGuard AI cameras in Jhargram, West Bengal.</strong></li>
+<li>Cut the response team's response time from <strong>1–5 hours to a mean of 18 minutes</strong>. No one was killed or injured near the 30 cameras during the trial, compared with three deaths in the two years before [5].</li>
+<li>Alerts arrived about <strong>42 seconds</strong> after an image was captured [6].</li>
+<li><strong>Satellite collars in Karnataka</strong> feed alerts to teams and communities. The authors note that the system's efficacy "is pending" a quantitative assessment [3].</li>
+</ul>
+<p>Three gaps remain:
+1. <strong>Human spotters miss things.</strong> Valparai- and Hassan-style networks need someone to see the herd, which is hard at night and in thick cover.
+2. <strong>Camera systems mostly alert officials.</strong> TrailGuard works, but it is a specialised system run by RESOLVE and its partners. Railway AI cameras protect trains, not villages [7]. Neither gives a forest division an open design it can build and adapt itself.
+3. <strong>Alerts that aren't about <em>you</em> get ignored.</strong> A region-wide "elephants in the area" message, repeated every day, teaches people to tune out. Hassan's two 2018 deaths are the warning sign [4].</p>
+<h2>3. The solution: HerdAhead</h2>
+<p>HerdAhead connects three things that exist separately today, using only open tools:</p>
+<ol>
+<li><strong>See.</strong> Solar <strong>camera nodes</strong> sit at known crossings: stream beds, plantation gaps, village edges.
+   - Each runs the open <strong>MegaDetector</strong> model on-device, based on Microsoft's open <strong>SPARROWmini</strong> design [8–10].
+   - The detector flags an "animal". A second open model, <strong>SpeciesNet</strong>, confirms <em>elephant</em> [11].
+   - Nodes relay tiny messages over a <strong>radio mesh</strong> (SPARROWmini nodes reach up to about 10 km in open terrain) to a gateway with mobile or satellite backhaul [9].
+   - <strong>Images of people are discarded on the device and never sent.</strong></li>
+<li><strong>Hear.</strong> Residents, watchers and forest staff report a herd with <strong>one missed call</strong> to a hamlet-specific number, or with one button in a basic app. A missed call costs nothing and works on any phone.</li>
+<li><strong>Track.</strong> A small server fuses camera detections and reports into a <strong>herd track</strong>: last seen where, how many, moving which way. It overlays the track on OpenStreetMap paths and the hamlets at the forest edge.</li>
+<li><strong>Warn ahead.</strong> When a track has a direction, HerdAhead warns <strong>only the hamlets ahead of the herd</strong>, with a rough arrival band.
+   - Message: <em>"Elephants, about 6, near the stream crossing, moving toward Kallar. May reach the school road in about 30 minutes. Stay inside, avoid the school road."</em>
+   - Channels: an automated <strong>voice call in the local language</strong>, SMS, and LED beacons at junctions, the channels Valparai and Hassan already proved [4].
+   - The rapid response team gets the same alert on a map, with the camera thumbnail.</li>
+<li><strong>All clear.</strong> When no new sighting has come in for a set time, or the herd is seen beyond the village, the same hamlets get <strong>"all clear"</strong>. People learn that alerts end, which makes the next one worth listening to.</li>
+<li><strong>Learn.</strong> Every voice alert ends with <em>"Press 1 if you saw elephants, 2 if you didn't."</em>
+   - Those answers measure false alarms per node and per hamlet, and tune thresholds.
+   - They also give the forest department <strong>evidence</strong> that the system works, which current deployments say they lack [3].</li>
+</ol>
+<p><img alt="HerdAhead architecture and alert flow" src="build/diagram.png" /></p>
+<p><em>Figure 1. How HerdAhead works. Everything is built from named open-source parts. Person images never leave the camera node.</em></p>
+<p><img alt="Mockups: resident voice call and SMS, LED beacon, response-team map, missed-call report" src="build/mockups.png" /></p>
+<p><em>Figure 2. What residents see and hear: a voice call in the local language, an SMS followed by "all clear", a missed-call report and an LED beacon. Illustrative mockups; the place names are invented.</em></p>
+<p><img alt="Mockup of the rapid response team's live map" src="build/dashboard.png" /></p>
+<p><em>Figure 3. The rapid response team's map: herd track, predicted path, which hamlets were alerted, replies and node health. Illustrative mockup; the places and numbers are invented.</em></p>
+<h3>Key features</h3>
+<ul>
+<li><strong>Fusion:</strong> camera nodes cover night and thick cover, and people cover the ground between cameras.</li>
+<li><strong>Path-aware alerts:</strong> fewer, more relevant alerts, each with a direction and an arrival band.</li>
+<li><strong>"All clear"</strong> messages, so alerts don't feel never-ending.</li>
+<li><strong>Works on any phone:</strong> voice calls in the local language, SMS and missed-call reporting, with no smartphone or reading needed.</li>
+<li><strong>Response-team map</strong> with camera thumbnails and herd tracks.</li>
+<li><strong>Built-in evaluation:</strong> the press-1/press-2 feedback loop.</li>
+<li><strong>Privacy by design:</strong> person detections are discarded on the node, and phone numbers stay with the local forest division.</li>
+<li><strong>Open and vendor-neutral:</strong> MIT, Apache and GPL components that a forest division or NGO can run itself.</li>
+</ul>
+<h2>4. Originality</h2>
+<p>The individual parts are proven, and we say so. AI camera detection exists (TrailGuard [5], Amrita ElephantWatch [12]). So do local-language SMS and voice alerts (Hassan [4]), LED beacons (Valparai [4]) and collar-based geofences (EarthRanger in Malawi [13]). We haven't found any source describing all four of the following together:</p>
+<ol>
+<li><strong>Machine and human sightings fused into one track</strong>, rather than separate camera or spotter systems.</li>
+<li><strong>Path-aware targeting:</strong> alerts go only to hamlets ahead of the herd, with an arrival band.</li>
+<li><strong>"All clear"</strong> messages that close each alert.</li>
+<li><strong>A resident confirm/deny loop</strong> that measures false alarms and trust in the field.</li>
+</ol>
+<p>Points 2 to 4 attack the documented "ignored alert" problem [4] directly, and point 4 answers the evaluation gap [3]. The full comparison is in <code>03-competitor-scan.md</code>.</p>
+<h2>5. Feasibility</h2>
+<h3>Built entirely on existing open-source parts</h3>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Component</th>
+<th>Licence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Detection</td>
+<td>MegaDetector [8] → SpeciesNet [11]</td>
+<td>MIT / Apache-2.0</td>
+</tr>
+<tr>
+<td>Node design</td>
+<td>SPARROWmini: Pi Zero 2 W, solar, XBee DigiMesh radio [9]</td>
+<td>MIT (software, docs, bill of materials)</td>
+</tr>
+<tr>
+<td>Gateway / backhaul</td>
+<td>SPARROW hub: 4G or LEO satellite [10]</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td>Voice calls, missed calls</td>
+<td>Asterisk + a SIP trunk or GSM gateway [14]</td>
+<td>GPL-2.0</td>
+</tr>
+<tr>
+<td>Optional low-cost messaging mesh</td>
+<td>Meshtastic (LoRa) [15]</td>
+<td>GPL-3.0</td>
+</tr>
+<tr>
+<td>Maps</td>
+<td>OpenStreetMap [16]</td>
+<td>ODbL</td>
+</tr>
+<tr>
+<td>Track + alert server</td>
+<td>Our code: a small Python service with a database and rules</td>
+<td>(would be MIT)</td>
+</tr>
+</tbody>
+</table>
+<h3>How the tracking works (deliberately simple)</h3>
+<ul>
+<li>Each sighting records place, time, count and source (camera or person).</li>
+<li>Sightings within about 1 km and 1 hour of each other join one track. Two or more points give a heading.</li>
+<li>From the heading, HerdAhead takes the paths and hamlets inside a forward cone. It estimates an arrival band from walking speed, which is set conservatively and tuned with local staff.</li>
+<li>With only one sighting there's no heading, so every hamlet within a set radius gets the alert. That is today's behaviour, so we're never worse than the current practice.</li>
+</ul>
+<p>No machine learning is needed for tracking. That makes it explainable to forest staff and easy to audit.</p>
+<h3>Cost structure (honest)</h3>
+<ul>
+<li><strong>Camera nodes.</strong> SPARROWmini publishes a full bill of materials [9]. Raspberry Pi prices rose in 2026 because of memory shortages [17], so we <strong>don't quote a per-node figure</strong> until we've priced a kit with an Indian supplier. The design uses one of the cheapest boards in the range (Pi Zero 2 W).</li>
+<li><strong>Software:</strong> free and open.</li>
+<li><strong>Messages:</strong> SMS and voice calls are paid per message to a local carrier or gateway. Path-aware targeting <em>reduces</em> this cost compared with region-wide alerts, because fewer people are called.</li>
+<li><strong>Staff time:</strong> a local coordinator and volunteers, as in Valparai and Hassan [4].</li>
+</ul>
+<h3>Rollout</h3>
+<ol>
+<li><strong>Desk pilot (months 0–3).</strong> Partner with a forest division or NGO that already runs alerts. Replay their historic sighting logs through the tracker to test whether path-aware alerts would have warned the right hamlets, <em>before</em> anything is installed.</li>
+<li><strong>Field pilot (months 3–12).</strong> Put about 10 nodes at known crossings near a few hamlets. Run HerdAhead <em>alongside</em> the existing alert system rather than replacing it. Agree consent and data rules with the village councils (<em>gram sabhas</em>).</li>
+<li><strong>Scale (year 2+).</strong> Hand the open stack to forest divisions, with a setup guide and training.</li>
+</ol>
+<h2>6. Impact and how we'd measure it</h2>
+<p><strong>Goal:</strong> fewer people meet a herd unexpectedly. That means fewer deaths and injuries, and fewer elephants killed in retaliation.</p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>How</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deaths and injuries in pilot vs. comparable villages</td>
+<td>Forest department records [1]</td>
+<td>The outcome that matters most (slow to show at small scale)</td>
+</tr>
+<tr>
+<td><strong>Warning lead time</strong></td>
+<td>Alert time vs. the herd's arrival at the hamlet (camera or report)</td>
+<td>TrailGuard shows that time matters [5]</td>
+</tr>
+<tr>
+<td><strong>False-alarm rate</strong></td>
+<td>Press 2 answers ÷ all answers, per node and per hamlet</td>
+<td>Directly targets alert fatigue</td>
+</tr>
+<tr>
+<td><strong>Alerts per person per week</strong></td>
+<td>System logs</td>
+<td>Should <em>fall</em> vs. region-wide alerts</td>
+</tr>
+<tr>
+<td>Trust</td>
+<td>Short surveys at the start and after 6 months</td>
+<td>Will people act on the next alert?</td>
+</tr>
+<tr>
+<td>Response time</td>
+<td>Alert → response team on site</td>
+<td>Compare with the 1–5 h baseline reported in West Bengal [5]</td>
+</tr>
+</tbody>
+</table>
+<p>These are <strong>hypotheses to test, not results.</strong></p>
+<h2>7. Risks and ethics</h2>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A missed herd</strong> (no camera, no report)</td>
+<td>HerdAhead <em>adds</em> to existing networks and never replaces them. If there's no heading, it falls back to radius alerts. The ranger map shows coverage gaps.</td>
+</tr>
+<tr>
+<td><strong>False alarms</strong> (cattle, shadows)</td>
+<td>Two-stage detection (MegaDetector then SpeciesNet), a confidence threshold, and the press-2 feedback loop per node</td>
+</tr>
+<tr>
+<td><strong>Privacy:</strong> cameras see people</td>
+<td>Person detections are dropped on-device. Images are never stored or sent. Cameras point at crossings, not homes. This is agreed with the <em>gram sabha</em> before installation.</td>
+</tr>
+<tr>
+<td><strong>Phone numbers</strong></td>
+<td>Held only by the local forest division or partner NGO, with opt-in and opt-out by missed call. Never shared or sold.</td>
+</tr>
+<tr>
+<td><strong>Theft or damage to nodes</strong></td>
+<td>Community ownership: nodes sit on land residents choose, and they know what the nodes do</td>
+</tr>
+<tr>
+<td><strong>Power and connectivity</strong></td>
+<td>Solar plus battery. Mesh relays to one gateway. Satellite backhaul where there's no mobile network [9, 10].</td>
+</tr>
+<tr>
+<td><strong>Radio rules</strong></td>
+<td>Use radios and bands approved for India. The SPARROWmini radio comes in 868 MHz and 900 MHz versions [9]; we'd check approval or choose an approved alternative.</td>
+</tr>
+<tr>
+<td><strong>Poachers using the data</strong></td>
+<td>Herd locations are visible only to the response team. Resident alerts name a landmark and direction, not GPS coordinates. Alerts end with "all clear".</td>
+</tr>
+<tr>
+<td><strong>Over-reliance</strong> ("no call means safe")</td>
+<td>Every message and training session says: <em>no alert does not mean no elephants.</em></td>
+</tr>
+</tbody>
+</table>
+<h2>8. Roadmap</h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Now</td>
+<td>Research, design, this proposal</td>
+<td>FRONTIER//26</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Track-and-alert server prototype; replay historic sightings (desk pilot)</td>
+<td>0–3 months</td>
+</tr>
+<tr>
+<td>2</td>
+<td>One SPARROWmini-style node on the bench: elephant images in, alert out, person images discarded</td>
+<td>1–3 months</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Field pilot with a partner forest division or NGO, alongside their existing alerts</td>
+<td>3–12 months</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Evaluate (section 6), publish results and the open setup guide</td>
+<td>12–18 months</td>
+</tr>
+<tr>
+<td>Later</td>
+<td>Other species, such as bears and big cats, with SpeciesNet; other countries with human-elephant conflict</td>
+<td>2+ years</td>
+</tr>
+</tbody>
+</table>
+<h2>9. Team</h2>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[NAME]</td>
+<td>[e.g. research and problem framing]</td>
+</tr>
+<tr>
+<td>[NAME]</td>
+<td>[e.g. system design and feasibility]</td>
+</tr>
+<tr>
+<td>[NAME]</td>
+<td>[e.g. design: mockups, deck]</td>
+</tr>
+<tr>
+<td>[NAME]</td>
+<td>[e.g. ethics and community engagement plan]</td>
+</tr>
+</tbody>
+</table>
+<h2>10. Acknowledgements / Built on</h2>
+<ul>
+<li><strong>Proposed components:</strong></li>
+<li>MegaDetector (MIT)</li>
+<li>SpeciesNet (Apache-2.0)</li>
+<li>SPARROW and SPARROWmini (MIT, Microsoft AI for Good Lab)</li>
+<li>Asterisk (GPL-2.0)</li>
+<li>Meshtastic (GPL-3.0)</li>
+<li>OpenStreetMap (ODbL)</li>
+<li><strong>Ideas we build on and credit:</strong></li>
+<li>Nature Conservation Foundation's Elephant Information Network (Valparai)</li>
+<li>the Hassan early-warning system</li>
+<li>RESOLVE's TrailGuard AI work with the West Bengal Forest Department</li>
+<li>the Karnataka collar network</li>
+<li>EarthRanger</li>
+<li>HaatiApp</li>
+<li><strong>AI assistance:</strong> Claude Code (Anthropic) helped research sources, draft this proposal and build the diagram, mockups and slides. The team chose the idea, reviewed every claim and edited the text.</li>
+<li>Mockups are illustrative. Place names in them are invented.</li>
+</ul>
+<h2>References</h2>
+<ol>
+<li>Ministry of Environment, Forest and Climate Change. Lok Sabha written reply, 22 Jul 2024, Annexure I (human deaths by elephants, 2019-20 to 2023-24). PIB. https://pib.gov.in/PressReleasePage.aspx?PRID=2035046</li>
+<li>PTI via ThePrint (Nov 2026). "Electrocution, train hits, poaching and poisoning behind 1,765 elephant deaths since 2009: RTI reply." https://theprint.in/india/electrocution-train-hits-poaching-and-poisoning-behind-1765-elephant-deaths-since-2009-rti-reply/3100249/</li>
+<li>Muliya, S. K., Kolipakam, V., … Qureshi, Q. (2025). Satellite-telemetry and mass communication based early warning system for human-elephant coexistence in Southern India's agroforestry landscapes. <em>Frontiers in Conservation Science</em>, 6. https://www.frontiersin.org/journals/conservation-science/articles/10.3389/fcosc.2025.1640741/full</li>
+<li>Sridharan, V. (5 Mar 2019). "Ping! Elephants ahead: reducing human-elephant conflict, one SMS at a time." Mongabay India. https://india.mongabay.com/2019/03/ping-elephants-ahead-reducing-human-elephant-conflict-one-sms-at-a-time/</li>
+<li>JICA DX Lab. TrailGuard AI proof of concept with the West Bengal Forest Department (Aug 2023 – Feb 2024). https://www.jica.go.jp/english/about/dx/jicadx/dxlab/project/detail_2/index.html</li>
+<li>RESOLVE. "Supporting coexistence through real-time intelligence: a collaboration in West Bengal." https://www.resolve.ngo/news/supporting-coexistence-through-real-time-intelligence-a-collaboration-in-west-bengal</li>
+<li>IndiaAI. "Tamil Nadu officially launches AI to prevent elephant death on railway tracks." https://indiaai.gov.in/article/tamil-nadu-officially-launches-ai-to-prevent-elephant-death-on-railway-tracks</li>
+<li>Beery, S., Morris, D., &amp; Yang, S. (2019). Efficient pipeline for camera trap image review. arXiv:1907.06772. Code: https://github.com/agentmorris/MegaDetector</li>
+<li>Microsoft AI for Good Lab. SPARROWmini (software, documentation and bill of materials, MIT). https://github.com/microsoft/SPARROWmini</li>
+<li>Microsoft AI for Good Lab. SPARROW. https://github.com/microsoft/SPARROW . Models via Pytorch-Wildlife: Hernandez, A., et al. (2024). Pytorch-Wildlife: A collaborative deep learning framework for conservation. arXiv:2405.12930. https://arxiv.org/abs/2405.12930</li>
+<li>Gadot, T., et al. (2024). To crop or not to crop: comparing whole-image and cropped classification on a large dataset of camera trap images. <em>IET Computer Vision</em>, 18(8), 1193–1208. Code (SpeciesNet): https://github.com/google/cameratrapai</li>
+<li>Amrita Vishwa Vidyapeetham. ElephantWatch: AI-enhanced elephant detection system. https://www.amrita.edu/project/elephantwatch-ai-enhanced-elephant-detection-system/</li>
+<li>IFAW. "How an app is helping keep people and elephants safe" (EarthRanger, Kasungu, Malawi). https://www.ifaw.org/international/journal/app-helping-people-elephants-safe-malawi-zambia</li>
+<li>Asterisk open-source telephony. https://www.asterisk.org/</li>
+<li>Meshtastic. https://meshtastic.org/</li>
+<li>OpenStreetMap contributors. https://www.openstreetmap.org/copyright</li>
+<li>Raspberry Pi Ltd (Feb 2026). "More memory-driven price rises." https://www.raspberrypi.com/news/more-memory-driven-price-rises/</li>
+<li>CNBC via NBC DFW (13 Aug 2024). "India launches app to lower deaths caused by wild elephants" (HaatiApp, Aaranyak). https://www.nbcdfw.com/news/business/money-report/india-launches-app-to-lower-deaths-caused-by-wild-elephants/3620823/</li>
+<li>National Geographic. "Text messages prevent deaths by elephants in India." https://www.nationalgeographic.com/animals/article/151229-elephant-early-warning-text-system-india-tamil-nadu-conservation</li>
+</ol></body></html>
