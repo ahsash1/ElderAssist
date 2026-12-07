@@ -1,7 +1,7 @@
 # FRONTIER//26 submission pack
 
 > **Plan change (3 Dec 2026):** ElderAssist is now our **SHIP (Buildathon)** entry, and **SPARK** gets a new, non-elder-care idea.
-> - `ship/` holds the SHIP work (audit, upgrade options and, later, the writeup).
+> - `ship/` holds the SHIP work: audit, upgrade options, the Devpost writeup (`03-devpost-writeup.md`) and the demo video script (`04-demo-video-script.md`).
 > - `spark/` holds the new SPARK idea.
 > - The ElderAssist proposal, deck and research below were first written for SPARK. They'll be reused for the SHIP writeup and pitch, not submitted to SPARK.
 
