@@ -71,7 +71,7 @@ class OverlayController(private val service: AccessibilityService) {
         ensureAttached()
         view.mode = OverlayView.Mode.LOST
         view.targetRect = null
-        view.message = "Lost track of where we are. Try going back or opening the app again."
+        view.message = "Lost track of where we are. Try going back, or pull down from the top and tap Ask someone."
     }
 
     fun showFinished() {

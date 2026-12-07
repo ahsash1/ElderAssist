@@ -9,6 +9,7 @@ import android.view.accessibility.AccessibilityEvent
 import android.widget.Toast
 import com.ahsash.elderassist.BuildConfig
 import com.ahsash.elderassist.capture.CaptureLogger
+import com.ahsash.elderassist.guidance.AskAPerson
 import com.ahsash.elderassist.guidance.ConfirmationMatcher
 import com.ahsash.elderassist.guidance.FeatureFlags
 import com.ahsash.elderassist.guidance.GuidanceEngine
@@ -56,6 +57,7 @@ class GuidanceAccessibilityService : AccessibilityService() {
 
     private val scamThrottle = ScamPauseThrottle()
     private var scamPauseUntilMillis = 0L
+    private var lastAskSomeoneText: String? = null
 
     private val helpService = OpenAiHelpService(BuildConfig.OPENAI_API_KEY)
     private lateinit var helpRecognizer: VoiceTaskRecognizer
@@ -144,6 +146,7 @@ class GuidanceAccessibilityService : AccessibilityService() {
         lastKnownStepIndex = 0
         clearHelpMode()
         engine.start(task, now())
+        lastAskSomeoneText = null
         notifier.showActive(task.title)
 
         launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -257,6 +260,7 @@ class GuidanceAccessibilityService : AccessibilityService() {
         if (state !is GuidanceState.Lost) {
             lostRescueAttempted = false
         }
+        updateAskSomeone(state)
         when (state) {
             is GuidanceState.Idle -> overlay.hide()
             is GuidanceState.Pointing -> {
@@ -275,7 +279,11 @@ class GuidanceAccessibilityService : AccessibilityService() {
                 // Always shown immediately, regardless of whether a rescue is attempted below --
                 // never leave the user staring at nothing while a network call is in flight.
                 overlay.showLost()
-                speakOnce("lost", "I'm not sure where we are. Try going back or opening the app again.")
+                speakOnce(
+                    "lost",
+                    "I'm not sure where we are. Try going back or opening the app again. " +
+                        "You can also pull down from the top of the screen and tap Ask someone.",
+                )
                 attemptLostRescueIfNeeded(state)
             }
             is GuidanceState.Finished -> {
@@ -473,6 +481,15 @@ class GuidanceAccessibilityService : AccessibilityService() {
         helpModeCapturedState = null
         helpRequestInFlight = false
         if (::helpRecognizer.isInitialized) helpRecognizer.destroy()
+    }
+
+    /** Keeps the notification's "Ask someone" message in step with where the person is. */
+    private fun updateAskSomeone(state: GuidanceState) {
+        val task = activeTask ?: return
+        val text = AskAPerson.message(state) ?: return
+        if (text == lastAskSomeoneText) return
+        lastAskSomeoneText = text
+        notifier.showActive(task.title, text)
     }
 
     private fun showScamPause(message: String) {
