@@ -19,8 +19,8 @@ jobs:
           java-version: "21"
       - uses: gradle/actions/setup-gradle@v4
       # No API keys in CI: the APK builds in no-key mode (AI features inert).
-      - name: Unit tests (shared guidance engine)
-        run: ./gradlew --no-daemon :shared:jvmTest
+      - name: Unit tests (shared guidance engine, on the JVM and in JavaScript)
+        run: ./gradlew --no-daemon :shared:jvmTest :shared:jsNodeTest
       - name: Build debug APK
         run: ./gradlew --no-daemon :androidApp:assembleDebug
       - uses: actions/upload-artifact@v4

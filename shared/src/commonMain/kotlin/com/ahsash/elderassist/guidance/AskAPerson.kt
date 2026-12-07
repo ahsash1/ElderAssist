@@ -12,6 +12,7 @@ object AskAPerson {
     fun message(state: GuidanceState): String? {
         val (task, stepIndex) = when (state) {
             is GuidanceState.Pointing -> state.task to state.stepIndex
+            is GuidanceState.Waiting -> state.task to state.stepIndex
             is GuidanceState.Stuck -> state.task to state.stepIndex
             is GuidanceState.Lost -> state.task to state.stepIndex
             is GuidanceState.Idle, is GuidanceState.Finished -> return null

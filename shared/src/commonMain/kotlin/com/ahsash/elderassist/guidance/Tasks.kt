@@ -220,9 +220,15 @@ object Tasks {
                 matchers = listOf(
                     // Summary line again, because "Display" is also the next screen's title.
                     Matcher.TextContains("Brightness  •  Eye comfort shield"), // verified
-                    Matcher.TextEquals("Display"), // fallback; only safe on the first screen
+                    Matcher.TextEquals("Display"), // fallback for phones without that summary line
                 ),
                 scrollHint = "Scroll down a little to find Display.",
+                // "Display" is also the next screen's title. These labels only appear on the
+                // Display screen itself (verified), so they tell the step it's been left behind.
+                notWhenScreenShows = listOf(
+                    Matcher.TextEquals("Dark mode settings"), // verified
+                    Matcher.TextEquals("Motion smoothness"), // verified
+                ),
             ),
             GuidanceStep(
                 instruction = "Tap Font size and style, then drag the Font size slider to the right.",

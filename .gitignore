@@ -26,3 +26,6 @@ run_*.log
 .env
 .env.*
 !.env.example
+
+# Built web demo (CI builds it for GitHub Pages)
+webDemo/dist/

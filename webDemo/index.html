@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ElderAssist Practice Phone</title>
+  <meta name="description" content="Try ElderAssist in your browser: a practice phone guided by the same Kotlin engine that runs in the Android app.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo" aria-hidden="true">◎</span> ElderAssist <span class="tag">practice phone</span></div>
+    <a class="repo" href="https://github.com/ahsash1/ElderAssist">Source on GitHub</a>
+  </header>
+
+  <main class="layout">
+    <section class="panel intro" aria-labelledby="introTitle">
+      <h1 id="introTitle">A coach that shows you the next tap</h1>
+      <p>ElderAssist is an Android app for people who find phones confusing. It draws a ring around the exact button to press next and reads the step aloud, inside the apps you already use.</p>
+      <p class="note">This page is a <strong>practice phone</strong>. The guidance is real: it's the same Kotlin engine as the Android app, compiled to JavaScript. The apps on the phone are practice mock-ups, so nothing here is real.</p>
+
+      <h2>1. Pick something to do</h2>
+      <div id="taskButtons" class="task-buttons"></div>
+
+      <h2>2. Or say it in your own words</h2>
+      <form id="askForm" class="ask">
+        <label for="askInput" class="sr-only">What do you need help with?</label>
+        <input id="askInput" autocomplete="off" placeholder="e.g. &quot;I can't read the screen&quot;">
+        <button type="button" id="micBtn" class="mic" aria-label="Speak instead of typing" title="Speak instead of typing">🎤</button>
+        <button type="submit">Go</button>
+      </form>
+      <p id="askResult" class="small" aria-live="polite"></p>
+
+      <h2>3. Try the scam pause</h2>
+      <p class="small">A caller says you owe money and tells you to buy a gift card and read out the code.</p>
+      <button id="scamBtn" class="secondary">Open the gift card screen</button>
+
+      <div class="controls">
+        <label><input type="checkbox" id="speakToggle" checked> Read steps aloud</label>
+        <label><input type="checkbox" id="xrayToggle"> Show what the engine sees</label>
+        <button id="resetBtn" class="link">Reset phone</button>
+      </div>
+    </section>
+
+    <section class="phone-wrap" aria-label="Practice phone">
+      <div class="phone">
+        <div class="statusbar"><span id="clock">9:41</span><span>▴ ◔ ▮</span></div>
+        <div id="screen" class="screen"></div>
+        <div id="overlay" class="overlay" aria-hidden="true">
+          <div id="ring" class="ring hidden"></div>
+          <div id="xray" class="xray"></div>
+        </div>
+        <div id="banner" class="banner hidden" role="status" aria-live="polite"></div>
+        <button id="helpBtn" class="help-fab hidden" aria-label="Help">Help</button>
+        <div id="sheet" class="sheet hidden" role="dialog" aria-labelledby="sheetTitle"></div>
+        <nav class="navbar" aria-label="Phone buttons">
+          <button id="backBtn" aria-label="Back">◁</button>
+          <button id="homeBtn" aria-label="Home">○</button>
+          <button id="askSomeoneBtn" class="ask-someone hidden" aria-label="Ask someone for help">Ask someone</button>
+        </nav>
+      </div>
+    </section>
+
+    <section class="panel hood" aria-labelledby="hoodTitle">
+      <h2 id="hoodTitle">Under the hood</h2>
+      <dl class="state">
+        <dt>Engine state</dt><dd id="stKind">idle</dd>
+        <dt>Step</dt><dd id="stStep">–</dd>
+        <dt>Screen elements sent</dt><dd id="stCount">0</dd>
+        <dt>App in front</dt><dd id="stPkg">–</dd>
+      </dl>
+      <p class="small">On every screen change, the page lists each label and button (text, description, id, position) and hands it to the engine, the way the Android accessibility service does. Wait about 8 seconds without tapping and it switches to a hint. Wait about 15 and it says it's lost.</p>
+      <h3>Event log</h3>
+      <ol id="log" class="log" aria-live="off"></ol>
+      <p class="small sim">Purple answers come from <strong>simulated AI</strong>. On the phone, Help and Lost-rescue call a real AI model when you add a key. This public demo has no key, so it uses fixed, clearly labelled answers. The ring, steps, scam pause, yes/no check and "Ask someone" message are all real engine output.</p>
+    </section>
+  </main>
+  <footer class="foot">Built for FRONTIER//26. MIT licensed. <a href="https://github.com/ahsash1/ElderAssist#acknowledgements">Acknowledgements</a></footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

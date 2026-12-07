@@ -20,12 +20,15 @@ kotlin {
         }
     }
 
-    // Browser build of the same engine, used by the web "practice phone" demo.
+    // JavaScript build of the same engine, used by the web "practice phone" demo. The output is
+    // plain ES modules with no Node APIs, so browsers load it directly. nodejs() (not browser())
+    // only decides how the shared unit tests run: under Node with Mocha, no headless browser.
     js {
         outputModuleName = "elderassist-core"
-        browser()
+        nodejs()
         binaries.library()
         generateTypeScriptDefinitions()
+        useEsModules()
     }
 
     sourceSets {

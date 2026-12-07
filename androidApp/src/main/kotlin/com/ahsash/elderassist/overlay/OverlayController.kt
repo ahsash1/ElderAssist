@@ -44,6 +44,14 @@ class OverlayController(private val service: AccessibilityService) {
         view.message = message
     }
 
+    /** The step's instruction with no ring: its target isn't on this screen (yet). */
+    fun showInstructionOnly(message: String) {
+        ensureAttached()
+        view.mode = OverlayView.Mode.POINTING
+        view.targetRect = null
+        view.message = message
+    }
+
     /** Lower-confidence LLM guess, visually distinct (purple) from a verified matcher-based [showPointing]. */
     fun showAiSuggestion(element: ScreenElement, message: String) {
         ensureAttached()

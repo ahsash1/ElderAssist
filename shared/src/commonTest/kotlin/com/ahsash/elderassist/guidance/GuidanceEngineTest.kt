@@ -163,4 +163,25 @@ class GuidanceEngineTest {
         engine.onScreenElements(listOf(element(text = "unrelated")), nowMillis = 3_500)
         assertIs<GuidanceState.Lost>(engine.state.value)
     }
+
+    @Test
+    fun `drops the ring when the pointed-at element leaves the screen`() {
+        val engine = GuidanceEngine(stuckAfterMillis = 8_000, lostAfterMillis = 15_000)
+        engine.start(
+            task(
+                GuidanceStep("Tap Go", listOf(Matcher.TextEquals("Go"))),
+                GuidanceStep("Tap Next", listOf(Matcher.TextEquals("Next"))),
+            ),
+            0,
+        )
+        engine.onScreenElements(listOf(element(text = "Go")), 100)
+        assertIs<GuidanceState.Pointing>(engine.state.value)
+
+        engine.onScreenElements(listOf(element(text = "Loading")), 200)
+        val waiting = assertIs<GuidanceState.Waiting>(engine.state.value)
+        assertEquals(0, waiting.stepIndex)
+
+        engine.onScreenElements(listOf(element(text = "Loading")), 9_000)
+        assertIs<GuidanceState.Stuck>(engine.state.value)
+    }
 }

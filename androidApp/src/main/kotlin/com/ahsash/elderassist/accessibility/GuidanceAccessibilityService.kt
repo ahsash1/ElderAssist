@@ -251,6 +251,7 @@ class GuidanceAccessibilityService : AccessibilityService() {
 
     private fun stepIndexOf(state: GuidanceState): Int? = when (state) {
         is GuidanceState.Pointing -> state.stepIndex
+        is GuidanceState.Waiting -> state.stepIndex
         is GuidanceState.Stuck -> state.stepIndex
         is GuidanceState.Lost -> state.stepIndex
         is GuidanceState.Idle, is GuidanceState.Finished -> null
@@ -267,6 +268,10 @@ class GuidanceAccessibilityService : AccessibilityService() {
                 lastKnownStepIndex = state.stepIndex
                 overlay.showPointing(state.element, state.step.instruction)
                 speakOnce("pointing:${state.stepIndex}", state.step.instruction)
+            }
+            is GuidanceState.Waiting -> {
+                lastKnownStepIndex = state.stepIndex
+                overlay.showInstructionOnly(state.step.instruction)
             }
             is GuidanceState.Stuck -> {
                 lastKnownStepIndex = state.stepIndex

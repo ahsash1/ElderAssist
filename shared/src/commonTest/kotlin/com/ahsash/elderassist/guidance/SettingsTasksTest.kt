@@ -77,6 +77,22 @@ class SettingsTasksTest {
     }
 
     @Test
+    fun `make text bigger moves on from the Display screen even though its title says Display`() {
+        val displayScreen = listOf(
+            el(text = "Display", top = 146), el(desc = "Navigate up", top = 106, clickable = true),
+            el(text = "Dark mode settings", top = 828), el(text = "Motion smoothness", top = 1505),
+            row(1700), el(text = "Font size and style", top = 1710),
+        )
+        val engine = GuidanceEngine()
+        engine.start(Tasks.makeTextBigger, 0)
+        engine.onScreenElements(settingsHome, 100)
+        engine.onScreenElements(displayScreen, 200)
+        val p = assertIs<GuidanceState.Pointing>(engine.state.value)
+        assertEquals(1, p.stepIndex)
+        assertEquals(1690, p.element.top) // the Font size row, not the "Display" title
+    }
+
+    @Test
     fun `screen guards block a step on the wrong screen`() {
         val wifiRowStep = Tasks.connectToWifi.steps[1]
         assertNull(wifiRowStep.findElement(wifiOn))
