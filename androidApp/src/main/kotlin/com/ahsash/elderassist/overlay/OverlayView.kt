@@ -22,7 +22,7 @@ import android.view.animation.LinearInterpolator
  */
 class OverlayView(context: Context) : View(context) {
 
-    enum class Mode { POINTING, AI_SUGGESTION, STUCK, LOST, FINISHED }
+    enum class Mode { POINTING, AI_SUGGESTION, STUCK, LOST, FINISHED, SCAM_PAUSE }
 
     var mode: Mode = Mode.POINTING
         set(value) { field = value; invalidate() }
@@ -78,6 +78,7 @@ class OverlayView(context: Context) : View(context) {
             Mode.STUCK -> drawBanner(canvas, STUCK_COLOR, message)
             Mode.LOST -> drawBanner(canvas, LOST_COLOR, message)
             Mode.FINISHED -> drawBanner(canvas, FINISHED_COLOR, message)
+            Mode.SCAM_PAUSE -> drawBanner(canvas, SCAM_PAUSE_COLOR, message)
         }
     }
 
@@ -148,6 +149,8 @@ class OverlayView(context: Context) : View(context) {
         private val STUCK_COLOR = Color.argb(235, 230, 120, 0)
         private val LOST_COLOR = Color.argb(235, 198, 40, 40)
         private val FINISHED_COLOR = Color.argb(235, 27, 94, 32)
+        // Calm deep blue on purpose: a warning that asks someone to slow down, not an alarm.
+        private val SCAM_PAUSE_COLOR = Color.argb(242, 13, 71, 161)
 
         // (fill rgb, stroke rgb) for the pulsing ring -- orange for a verified match, purple for
         // a lower-confidence AI guess, so the two are visually distinguishable at a glance.

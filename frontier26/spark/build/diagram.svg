@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="840" viewBox="0 0 1600 840" font-family="Inter, 'DejaVu Sans', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3A3F47"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <style>
+      .lane { fill:#F4F1EA; stroke:#D9D3C7; stroke-width:2; }
+      .laneT { font-size:20px; font-weight:800; fill:#5A5F68; letter-spacing:2px; }
+      .box { fill:#FFFFFF; stroke:#2B3038; stroke-width:2.5; }
+      .boxA { fill:#FFF4E5; stroke:#C77700; stroke-width:3; }
+      .boxG { fill:#EEF6EE; stroke:#2E7D32; stroke-width:3; }
+      .boxR { fill:#FDECEA; stroke:#C62828; stroke-width:3; }
+      .t { font-size:21px; font-weight:700; fill:#1B1F24; }
+      .s { font-size:16.5px; fill:#4A4F58; }
+      .sr { font-size:16px; fill:#C62828; font-weight:700; }
+      .ln { stroke:#3A3F47; stroke-width:2.5; fill:none; }
+      .lnG { stroke:#2E7D32; stroke-width:2.5; fill:none; stroke-dasharray:8 6; }
+      .lab { font-size:15px; fill:#3A3F47; font-weight:600; }
+    </style>
+  </defs>
+  <rect width="1600" height="840" fill="#FBF8F3"/>
+
+  <!-- lanes -->
+  <rect class="lane" x="20" y="20" width="420" height="640" rx="18"/>
+  <text class="laneT" x="44" y="56">1 · SEE + HEAR</text>
+  <rect class="lane" x="470" y="20" width="560" height="640" rx="18"/>
+  <text class="laneT" x="494" y="56">2 · TRACK</text>
+  <rect class="lane" x="1060" y="20" width="520" height="640" rx="18"/>
+  <text class="laneT" x="1084" y="56">3 · WARN AHEAD</text>
+
+  <!-- SEE -->
+  <rect class="box" x="44" y="80" width="372" height="250" rx="14"/>
+  <text class="t" x="64" y="114">Camera node at a crossing</text>
+  <text class="s" x="64" y="144">SPARROWmini-style, solar, Pi Zero 2 W</text>
+  <text class="s" x="64" y="176">① MegaDetector: animal / person / vehicle</text>
+  <text class="s" x="64" y="204">② SpeciesNet: is it an elephant?</text>
+  <text class="s" x="64" y="232">Sends: node, time, count, confidence</text>
+  <text class="sr" x="64" y="268">✕ Person images deleted on the node,</text>
+  <text class="sr" x="64" y="290">   never stored or sent</text>
+  <text class="s" x="64" y="318">MIT / Apache-2.0</text>
+
+  <rect class="box" x="44" y="350" width="372" height="130" rx="14"/>
+  <text class="t" x="64" y="384">Radio mesh → gateway</text>
+  <text class="s" x="64" y="414">XBee DigiMesh hops (≈10 km open terrain)</text>
+  <text class="s" x="64" y="442">Gateway backhaul: 4G or LEO satellite</text>
+  <text class="s" x="64" y="466">(SPARROW hub, MIT)</text>
+
+  <rect class="boxA" x="44" y="500" width="372" height="140" rx="14"/>
+  <text class="t" x="64" y="534">Resident / watcher report</text>
+  <text class="s" x="64" y="564">Missed call to the hamlet's number</text>
+  <text class="s" x="64" y="590">(free, any phone), or 1 tap in an app,</text>
+  <text class="s" x="64" y="616">or forest staff on the map</text>
+
+  <path class="ln" d="M230,330 L230,348" marker-end="url(#arr)"/>
+
+  <!-- TRACK -->
+  <rect class="box" x="494" y="80" width="512" height="300" rx="14"/>
+  <text class="t" x="514" y="114">HerdAhead server</text>
+  <text class="s" x="514" y="148">Fuse camera + people sightings into one track</text>
+  <text class="s" x="514" y="176">  (same herd if within ~1 km and ~1 hour)</text>
+  <text class="s" x="514" y="210">2+ points → heading</text>
+  <text class="s" x="514" y="238">Heading + OpenStreetMap paths → hamlets ahead</text>
+  <text class="s" x="514" y="266">Walking speed → arrival band ("~30 min")</text>
+  <text class="s" x="514" y="300">1 point only → radius alert (today's practice)</text>
+  <text class="s" x="514" y="334">Plain rules, no black box: easy to audit</text>
+  <text class="s" x="514" y="362">Python service + database + Asterisk (GPL-2.0)</text>
+
+  <rect class="boxG" x="494" y="420" width="512" height="220" rx="14"/>
+  <text class="t" x="514" y="454">Learn from every alert</text>
+  <text class="s" x="514" y="488">"Press 1 if you saw elephants, 2 if you didn't"</text>
+  <text class="s" x="514" y="520">→ false-alarm rate per node and hamlet</text>
+  <text class="s" x="514" y="548">→ tune thresholds, find bad camera spots</text>
+  <text class="s" x="514" y="576">→ evidence for the forest department</text>
+  <text class="s" x="514" y="612">No new sighting for a set time → send "all clear"</text>
+
+  <path class="ln" d="M416,415 L460,415 L460,230 L492,230" marker-end="url(#arr)"/>
+  <path class="ln" d="M416,570 L470,570 L470,300 L492,300" marker-end="url(#arr)"/>
+
+  <!-- WARN -->
+  <rect class="boxR" x="1084" y="80" width="472" height="150" rx="14"/>
+  <text class="t" x="1104" y="114">Hamlets ahead only</text>
+  <text class="s" x="1104" y="146">Voice call in the local language</text>
+  <text class="s" x="1104" y="174">+ SMS + LED beacon at the junction</text>
+  <text class="s" x="1104" y="206">"About 6, moving toward the school road"</text>
+
+  <rect class="box" x="1084" y="250" width="472" height="130" rx="14"/>
+  <text class="t" x="1104" y="284">Rapid response team</text>
+  <text class="s" x="1104" y="316">Live map: track, heading, camera thumbnail</text>
+  <text class="s" x="1104" y="344">Exact locations shown to the team only</text>
+
+  <rect class="boxG" x="1084" y="400" width="472" height="110" rx="14"/>
+  <text class="t" x="1104" y="434">"All clear"</text>
+  <text class="s" x="1104" y="466">Same hamlets, once the herd has passed</text>
+  <text class="s" x="1104" y="492">Alerts end, so the next one is worth hearing</text>
+
+  <rect class="box" x="1084" y="530" width="472" height="110" rx="14"/>
+  <text class="t" x="1104" y="564">Everyone else: no call</text>
+  <text class="s" x="1104" y="596">Fewer, sharper alerts → less alert fatigue</text>
+  <text class="s" x="1104" y="622">(Hassan, 2018: victims had ignored alerts)</text>
+
+  <path class="ln" d="M1006,150 L1082,150" marker-end="url(#arr)"/>
+  <path class="ln" d="M1006,315 L1082,315" marker-end="url(#arr)"/>
+  <path class="lnG" d="M1006,470 L1082,470" marker-end="url(#arrG)"/>
+  <path class="lnG" d="M1084,215 L1046,215 L1046,600 L1008,600" marker-end="url(#arrG)"/>
+  <text class="lab" x="1036" y="590" transform="rotate(-90 1036 590)">replies 1 / 2</text>
+
+  <!-- bottom strip -->
+  <rect x="20" y="684" width="1560" height="136" rx="18" fill="#FFFFFF" stroke="#D9D3C7" stroke-width="2"/>
+  <text class="t" x="44" y="722">Example</text>
+  <text class="s" x="44" y="748">05:12 camera at the stream crossing sees 6 elephants · 05:31 a resident's missed call 600 m north-east → heading NE</text>
+  <text class="s" x="44" y="776">05:32 voice + SMS to Kallar and the school road only: "may reach the school road in about 30 minutes" · 07:10 no new sighting → "all clear"</text>
+  <text class="s" x="44" y="806" fill="#8A8F98">Illustrative scenario. Place names are invented.</text>
+</svg>

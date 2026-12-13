@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ElderAssist deck</title>
+<style>
+  :root{
+    --bg:#FBF8F3; --ink:#1B1F24; --muted:#5A5F68; --line:#E2DCD0; --card:#FFFFFF; --soft:#F4F1EA;
+    --orange:#E8590C; --orangeSoft:#FFF1E7; --purple:#6A1B9A; --purpleSoft:#F3ECF7;
+    --red:#C62828; --redSoft:#FDECEA; --green:#1B5E20; --greenSoft:#E8F3E9; --blue:#1976D2;
+  }
+  @page { size: 1920px 1080px; margin: 0; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg)}
+  body{font-family:Inter,'DejaVu Sans',sans-serif;color:var(--ink)}
+  .slide{position:relative;width:1920px;height:1080px;padding:84px 110px 90px;overflow:hidden;page-break-after:always;background:var(--bg)}
+  .kicker{font-size:24px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--orange);margin-bottom:18px}
+  h1{font-size:64px;line-height:1.08;font-weight:800;letter-spacing:-1px;max-width:1600px}
+  h2{font-size:34px;font-weight:700;line-height:1.2}
+  p,li{font-size:30px;line-height:1.4}
+  .muted{color:var(--muted)}
+  .foot{position:absolute;left:110px;right:110px;bottom:34px;display:flex;justify-content:space-between;font-size:17px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+  .foot b{color:var(--ink)}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:34px 36px}
+  .grid{display:grid;gap:28px}
+  .tag{display:inline-block;font-size:18px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+  .tag.built{background:var(--greenSoft);color:var(--green)}
+  .tag.prop{background:var(--soft);color:var(--muted);border:2px dashed #A9A39A}
+  .num{font-size:96px;font-weight:800;letter-spacing:-2px;line-height:1}
+  table{border-collapse:collapse;width:100%}
+  th,td{text-align:left;padding:16px 18px;border-bottom:2px solid var(--line);font-size:24px;line-height:1.3;vertical-align:top}
+  th{font-size:20px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:700}
+  .yes{color:var(--green);font-weight:700}
+  .no{color:var(--red);font-weight:700}
+  .part{color:#8A5A00;font-weight:700}
+  .phone1{width:470px;height:950px;background-image:url(mockups.png);background-size:2081px 1249px;background-position:-181px -50px;border-radius:30px}
+</style></head>
+<body>
+
+<!-- 1 TITLE -->
+<section class="slide" style="display:flex;align-items:center;gap:90px;padding-top:70px">
+  <div style="flex:1">
+    <div class="kicker">FRONTIER//26 · SPARK Ideathon</div>
+    <div style="font-size:132px;font-weight:800;letter-spacing:-3px;line-height:1">ElderAssist</div>
+    <div style="font-size:72px;font-weight:800;color:var(--orange);margin:22px 0 40px;letter-spacing:-1px">Point, don't press.</div>
+    <p style="font-size:38px;max-width:1000px">A voice-guided coach that shows older adults <b>the next tap inside the apps they already use</b>, and never presses a risky button for them.</p>
+    <p class="muted" style="margin-top:56px;font-size:26px">[Team name] · [Member names]<br>Proof of concept: github.com/ahsash1/ElderAssist</p>
+  </div>
+  <div class="phone1" aria-label="Illustrative mockup of the ElderAssist overlay"></div>
+  <div class="foot"><span>Phone image: illustrative mockup recreated from the prototype's code, not a device screenshot.</span><span>1</span></div>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="slide">
+  <div class="kicker">The problem</div>
+  <h1>Essential tasks moved into apps. Many older adults can't follow them, and scammers step in.</h1>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:60px">
+    <div class="card"><div class="num">1 in 6</div><p style="margin-top:18px">people worldwide will be <b>60 or older</b> by 2030</p><p class="muted" style="font-size:20px;margin-top:14px">WHO, 2025 [1]</p></div>
+    <div class="card"><div class="num" style="font-size:80px;white-space:nowrap;line-height:1.2">25–34%</div><p style="margin-top:18px">of EU adults aged 65–74 had <b>basic digital skills</b> (women 25%, men 34%)</p><p class="muted" style="font-size:20px;margin-top:14px">Eurostat, 2023 data [5]</p></div>
+    <div class="card" style="border-color:var(--red)"><div class="num" style="color:var(--red)">$7.7B</div><p style="margin-top:18px">reported lost to online fraud by <b>people 60+</b> in the U.S. in 2025, up 59%</p><p class="muted" style="font-size:20px;margin-top:14px">FBI IC3 2025 [6]</p></div>
+    <div class="card" style="border-color:var(--red)"><div class="num" style="color:var(--red)">4×</div><p style="margin-top:18px">more likely than younger adults to report losing money to a <b>tech-support scam</b></p><p class="muted" style="font-size:20px;margin-top:14px">FTC 2025–26 [7]</p></div>
+  </div>
+  <p style="margin-top:56px;font-size:32px">The phone is usually already there: <b>78% of U.S. adults 65+ own a smartphone</b> [4]. What's missing is confidence inside unfamiliar apps.</p>
+  <div class="foot"><span>[1] WHO Ageing & health 2025 · [4] Pew Research Center 2026 · [5] Eurostat 2024 · [6] FBI IC3 Annual Report 2025 · [7] FTC Protecting Older Consumers 2025–26</span><span>2</span></div>
+</section>
+
+<!-- 3 WHO / TODAY'S OPTIONS -->
+<section class="slide">
+  <div class="kicker">Who it affects</div>
+  <h1>Today, help means waiting for family, handing control to a stranger, or giving up.</h1>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:56px">
+    <div class="card"><h2>Wait for family</h2><p style="margin-top:16px">Helping with digital tasks is ongoing <b>“technology caregiving”</b>, and the burden grows as apps change [9].</p><p class="muted" style="margin-top:16px;font-size:26px">63 million U.S. adults are already caregivers [8].</p></div>
+    <div class="card" style="border-color:var(--red)"><h2 style="color:var(--red)">Hand over control</h2><p style="margin-top:16px">Tech-support scammers “ask for <b>remote access</b>” [16].</p><p class="muted" style="margin-top:16px;font-size:26px">People 60+ lost <b>$1.04B</b> to tech/customer-support fraud in 2025 [6].</p></div>
+    <div class="card"><h2>Give up</h2><p style="margin-top:16px">A missed booking, check-in or video call, and one more reason to depend on someone else.</p></div>
+  </div>
+  <div style="display:flex;gap:18px;margin-top:48px;flex-wrap:wrap;font-size:26px;font-weight:600">
+    <span class="tag built" style="font-size:22px;background:var(--orangeSoft);color:var(--orange)">Older adults with low digital confidence</span>
+    <span class="tag built" style="font-size:22px;background:var(--soft);color:var(--ink)">Family technology caregivers</span>
+    <span class="tag built" style="font-size:22px;background:var(--soft);color:var(--ink)">Clinics &amp; transport moving online</span>
+    <span class="tag built" style="font-size:22px;background:var(--soft);color:var(--ink)">Libraries &amp; senior centres</span>
+  </div>
+  <div class="foot"><span>[6] FBI IC3 2025 · [8] NAC & AARP, Caregiving in the US 2025 · [9] Chattopadhyay & Mubashshira 2026 · [16] FTC Consumer Advice</span><span>3</span></div>
+</section>
+
+<!-- 4 SOLUTION -->
+<section class="slide" style="display:flex;gap:80px;align-items:center">
+  <div style="flex:1">
+    <div class="kicker">The solution</div>
+    <h1 style="font-size:58px">Say what you need. See exactly where to tap.</h1>
+    <div style="margin-top:44px;display:flex;flex-direction:column;gap:22px">
+      <div style="display:flex;gap:24px;align-items:baseline"><span class="num" style="font-size:44px;color:var(--orange);width:54px">1</span><p><b>Ask</b> out loud: <i>“I need a ride.”</i></p></div>
+      <div style="display:flex;gap:24px;align-items:baseline"><span class="num" style="font-size:44px;color:var(--orange);width:54px">2</span><p><b>Point:</b> an orange ring on the exact button, a big banner, the instruction spoken aloud.</p></div>
+      <div style="display:flex;gap:24px;align-items:baseline"><span class="num" style="font-size:44px;color:var(--orange);width:54px">3</span><p><b>Follow:</b> it checks each new screen and moves to the next step.</p></div>
+      <div style="display:flex;gap:24px;align-items:baseline"><span class="num" style="font-size:44px;color:var(--purple);width:54px">4</span><p><b>Recover:</b> stuck → hint; lost → AI suggestion in <span style="color:var(--purple);font-weight:700">purple</span>, hedged.</p></div>
+      <div style="display:flex;gap:24px;align-items:baseline"><span class="num" style="font-size:44px;color:var(--red);width:54px">5</span><p><b>Stay safe:</b> it points, you press. Paid or irreversible actions need a spoken <b>“yes”</b>.</p></div>
+    </div>
+    <p class="muted" style="margin-top:34px;font-size:26px">Works on top of the apps people already have. No special phone, and no helper needed.</p>
+  </div>
+  <div class="phone1"></div>
+  <div class="foot"><span>Design follows older adults' stated preference for step-by-step instructions [10, as summarised in 11]. Phone: illustrative mockup.</span><span>4</span></div>
+</section>
+
+<!-- 5 HOW IT WORKS -->
+<section class="slide" style="padding-top:64px">
+  <div class="kicker">How it works</div>
+  <h1 style="font-size:52px">Verified scripts on the phone first. AI only when needed, and always gated.</h1>
+  <img src="diagram.png" style="height:720px;margin:26px auto 0;display:block" alt="Architecture and user flow diagram">
+  <div class="foot"><span>Solid boxes: built and tested in the prototype. Dashed boxes: proposed in this submission.</span><span>5</span></div>
+</section>
+
+<!-- 6 MOCKUPS -->
+<section class="slide" style="padding-top:64px">
+  <div class="kicker">What the user sees</div>
+  <h1 style="font-size:52px">Three colours, one rule: a guess never looks like a fact.</h1>
+  <img src="mockups.png" style="height:780px;margin:10px auto 0;display:block" alt="Three overlay states: verified step, AI suggestion, safety gate">
+  <div class="foot"><span>[Team: replace with real device screenshots before submitting.]</span><span>6</span></div>
+</section>
+
+<!-- 7 ORIGINALITY -->
+<section class="slide">
+  <div class="kicker">What's different</div>
+  <h1>Others replace the phone or take it over. ElderAssist teaches inside real apps, safely.</h1>
+  <div style="display:flex;gap:70px;margin-top:50px">
+    <div style="position:relative;width:780px;height:640px;flex:none">
+      <div style="position:absolute;left:60px;top:0;width:700px;height:580px;border-left:3px solid var(--ink);border-bottom:3px solid var(--ink)"></div>
+      <div style="position:absolute;left:410px;top:0;height:580px;border-left:2px dashed var(--line)"></div>
+      <div style="position:absolute;left:60px;top:290px;width:700px;border-top:2px dashed var(--line)"></div>
+      <div style="position:absolute;left:-10px;top:10px;font-size:20px;font-weight:700;color:var(--muted);writing-mode:vertical-rl;transform:rotate(180deg);height:560px;text-align:center">Does it for you&nbsp;&nbsp;&nbsp;←&nbsp;&nbsp;&nbsp;→&nbsp;&nbsp;&nbsp;Teaches you</div>
+      <div style="position:absolute;left:60px;top:596px;width:700px;font-size:20px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between"><span>Replaces / simplifies the phone</span><span>Works inside the apps you have</span></div>
+      <div class="card" style="position:absolute;left:96px;top:330px;padding:16px 20px;font-size:22px;width:280px">Senior phones &amp; tablets, simplified modes &amp; launchers</div>
+      <div class="card" style="position:absolute;left:450px;top:330px;padding:16px 20px;font-size:22px;width:280px">AI agents · remote support</div>
+      <div class="card" style="position:absolute;left:450px;top:150px;padding:16px 20px;font-size:22px;width:280px;border-style:dashed">Research prototypes (Synapse, GuideMe)</div>
+      <div class="card" style="position:absolute;left:450px;top:30px;padding:16px 20px;font-size:24px;font-weight:800;width:280px;border-color:var(--orange);background:var(--orangeSoft)">ElderAssist + safety gate</div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:22px">
+      <p><b style="color:var(--orange)">1 · Point, don't press.</b> You stay in control. It acts only when you ask.</p>
+      <p><b style="color:var(--orange)">2 · Two-layer safety gate.</b> The AI's flag <i>and</i> a human-verified list of dangerous buttons, then a spoken “yes”.</p>
+      <p><b style="color:var(--orange)">3 · Verified first, AI second.</b> Confidence is visible (orange vs. purple).</p>
+      <p><b style="color:var(--orange)">4 · Scam-resistant.</b> No remote access, ever.</p>
+      <p class="muted" style="font-size:24px">Honest note: lab studies (Synapse 2022, GuideMe 2026) show overlay guidance works for older adults [11, 12]. Our contribution is the safety-first combination and a path to real deployment.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Positioning is our own assessment. Sources: [11] Jin et al. 2022 · [12] Fang et al. 2026 · [13–15] AppAgent, AutoDroid, Google Gemini · [17–21] Apple, Samsung, Lively, GrandPad, open-source launchers</span><span>7</span></div>
+</section>
+
+<!-- 8 COMPARISON TABLE -->
+<section class="slide" style="padding-top:70px">
+  <div class="kicker">Competitor scan</div>
+  <h1 style="font-size:52px">The gap: in-app guidance that keeps the user in control, with no helper needed.</h1>
+  <table style="margin-top:34px">
+    <tr><th style="width:24%">Approach</th><th>Inside apps you already use?</th><th>You stay in control?</th><th>Needs a helper or special device?</th><th style="width:15%">Status</th></tr>
+    <tr><td><b>Senior phones / tablets</b><br><span class="muted" style="font-size:20px">Jitterbug, GrandPad [19, 20]</span></td><td class="no">No: own device &amp; apps</td><td class="part">n/a</td><td class="no">Device + plan or subscription</td><td>Commercial</td></tr>
+    <tr><td><b>Simplified modes &amp; launchers</b><br><span class="muted" style="font-size:20px">Assistive Access, Easy Mode, BaldPhone [17, 18, 21]</span></td><td class="part">Simplifies the home screen, not other apps</td><td class="part">n/a</td><td class="part">Often set up by a supporter</td><td>Built-in / free</td></tr>
+    <tr><td><b>AI phone agents</b><br><span class="muted" style="font-size:20px">Gemini screen automation, AppAgent, AutoDroid [13–15]</span></td><td class="part">Select apps</td><td class="no">No: the agent acts</td><td class="part">Recent devices only (Gemini)</td><td>Beta / research</td></tr>
+    <tr><td><b>Remote support</b><br><span class="muted" style="font-size:20px">relative or technician [7, 16]</span></td><td class="yes">Yes</td><td class="no">No: someone else drives</td><td class="no">Another person; scam channel</td><td>Widespread</td></tr>
+    <tr><td><b>Research prototypes</b><br><span class="muted" style="font-size:20px">Synapse, GuideMe [11, 12]</span></td><td class="yes">Yes</td><td class="yes">Mostly</td><td class="part">Synapse: helper records each tutorial</td><td>Lab studies</td></tr>
+    <tr style="background:var(--orangeSoft)"><td><b>ElderAssist</b></td><td class="yes">Yes</td><td class="yes">Yes, plus spoken “yes” for risky actions</td><td class="yes">No</td><td><b>Working prototype</b></td></tr>
+  </table>
+  <div class="foot"><span>Full table with sources: 04-competitor-scan.md</span><span>8</span></div>
+</section>
+
+<!-- 9 NEW IDEAS -->
+<section class="slide">
+  <div class="kicker">New in this proposal</div>
+  <h1>From one prototype to a safe, community-powered helper.</h1>
+  <div class="grid" style="grid-template-columns:repeat(2,1fr);margin-top:50px">
+    <div class="card" style="border-style:dashed"><span class="tag prop">Proposed</span><h2 style="margin-top:16px">Community-verified recipes</h2><p style="margin-top:12px;font-size:27px">A grandchild, librarian or volunteer records a task once with Capture Mode. A reviewer checks it and everyone gets it. Opt-in signals flag a recipe when an app update breaks it.</p></div>
+    <div class="card" style="border-style:dashed"><span class="tag prop">Proposed · experiment</span><h2 style="margin-top:16px">Scam pause</h2><p style="margin-top:12px;font-size:27px">The overlay already understands the screen, so it can spot known scam steps (installing a remote-access app, buying gift cards) and calmly suggest checking with someone trusted. Accuracy is a research question.</p></div>
+    <div class="card" style="border-style:dashed"><span class="tag prop">Proposed</span><h2 style="margin-top:16px">Fading support</h2><p style="margin-top:12px;font-size:27px">Point → hint → stand by. The goal is independence, not dependence. In the Synapse study, trial-and-error practice led to fewer later mistakes [11].</p></div>
+    <div class="card" style="border-style:dashed"><span class="tag prop">Proposed</span><h2 style="margin-top:16px">Ask a person, keep your phone</h2><p style="margin-top:12px;font-size:27px">Send a family helper a short text saying <i>where</i> you're stuck. No screen sharing, no remote control.</p></div>
+  </div>
+  <div class="foot"><span>[11] Jin, Hu, Wei & Fan, Synapse, Proc. ACM IMWUT 2022</span><span>9</span></div>
+</section>
+
+<!-- 10 FEASIBILITY -->
+<section class="slide">
+  <div class="kicker">Feasibility</div>
+  <h1>It already runs on a real Android phone.</h1>
+  <div style="display:flex;gap:56px;margin-top:44px">
+    <div style="flex:1.15">
+      <span class="tag built">Built · Sep 2026 · JetBrains hackathon, NYU Abu Dhabi (3rd of ~40)</span>
+      <ul style="margin:22px 0 0 34px;display:flex;flex-direction:column;gap:10px">
+        <li style="font-size:27px">Accessibility service reads any app; pauses when you leave</li>
+        <li style="font-size:27px">Guidance engine: Pointing → Stuck → Lost → Done</li>
+        <li style="font-size:27px">Overlay ring + big banners + text-to-speech</li>
+        <li style="font-size:27px">Voice task selection; AI rescue (3 s limit); Help Q&amp;A</li>
+        <li style="font-size:27px">Spoken-confirmation safety gate; Capture Mode for new tasks</li>
+        <li style="font-size:27px"><b>1 verified task</b> (ride booking), deliberately stopping before “request”</li>
+      </ul>
+      <p class="muted" style="margin-top:22px;font-size:23px">Kotlin Multiplatform · Android AccessibilityService · SpeechRecognizer / TTS · Claude Haiku 4.5 · GPT-4o mini</p>
+    </div>
+    <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:22px;align-content:start">
+      <div class="card" style="padding:26px"><div class="num" style="font-size:72px;color:var(--green)">18/18</div><p style="font-size:24px;margin-top:8px">unit tests pass (run 2 Dec 2026)</p></div>
+      <div class="card" style="padding:26px"><div class="num" style="font-size:72px">~2.6k</div><p style="font-size:24px;margin-top:8px">lines of Kotlin</p></div>
+      <div class="card" style="padding:26px"><div class="num" style="font-size:72px">$0</div><p style="font-size:24px;margin-top:8px">core path: runs on-device, no network</p></div>
+      <div class="card" style="padding:26px"><div class="num" style="font-size:60px;color:var(--purple)">≈$0.002</div><p style="font-size:22px;margin-top:8px">per AI call (Haiku 4.5, est.); ≈$0.0002–0.0003 on Haiku 5.5 [24]</p></div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;font-size:22px">
+    <div style="border-top:8px solid var(--green);padding:14px 16px 0 0"><b>0 · Prototype</b> (done)<br><span class="muted">engine, overlay, voice, AI, gate</span></div>
+    <div style="border-top:8px solid var(--orange);padding:14px 16px 0 0"><b>1 · Harden</b> (0–3 mo)<br><span class="muted">key proxy, redaction, 10 tasks, EN + AR, Play consent</span></div>
+    <div style="border-top:8px solid #C9C2B6;padding:14px 16px 0 0"><b>2 · Pilot</b> (3–6 mo)<br><span class="muted">20–30 older adults, ethics approval</span></div>
+    <div style="border-top:8px solid #C9C2B6;padding:14px 16px 0 0"><b>3 · Community</b> (6–12 mo)<br><span class="muted">recipes, fading, scam-pause trial, open source</span></div>
+  </div>
+  <div class="foot"><span>AI cost assumes ~1,500 input / 60 output tokens per call at published API prices [24]; our estimate, not measured.</span><span>10</span></div>
+</section>
+
+<!-- 11 IMPACT -->
+<section class="slide">
+  <div class="kicker">Impact</div>
+  <h1>Independence for older adults, fewer “how do I…” calls for families, one less opening for scammers.</h1>
+  <table style="margin-top:44px">
+    <tr><th style="width:28%">Pilot outcome</th><th>How we'll measure it</th></tr>
+    <tr><td><b>Task success</b></td><td>% of set tasks completed without human help, with vs. without ElderAssist</td></tr>
+    <tr><td><b>Efficiency</b></td><td>Time on task; wrong taps</td></tr>
+    <tr><td><b>Skill growth</b></td><td>Change on the Mobile Device Proficiency Questionnaire (MDPQ), validated for older adults [23]</td></tr>
+    <tr><td><b>Caregiver load</b></td><td>Weekly “phone help” requests to family (short diary)</td></tr>
+    <tr><td><b>Safety</b></td><td>Consequential actions without confirmation (target: <b>zero</b>); accuracy of AI suggestions</td></tr>
+    <tr><td><b>Confidence</b></td><td>Usability questionnaire + self-rated confidence after each session</td></tr>
+  </table>
+  <p class="muted" style="margin-top:24px;font-size:24px">These are hypotheses for an ethics-approved pilot. No results are claimed yet.</p>
+  <div class="foot"><span>[23] Roque & Boot, Mobile Device Proficiency Questionnaire, J. Applied Gerontology 2018</span><span>11</span></div>
+</section>
+
+<!-- 12 RISKS & ETHICS + CLOSE -->
+<section class="slide">
+  <div class="kicker">Risks &amp; ethics</div>
+  <h1 style="font-size:56px">Designed for trust: privacy, consent and dignity first.</h1>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:40px;gap:22px">
+    <div class="card" style="padding:26px"><h2 style="font-size:28px">Privacy</h2><p style="font-size:23px;margin-top:8px">Matching runs on the phone. Only short text labels, never images, go to the AI, and only when you're lost or ask. Phase 1 adds redaction of numbers and emails; nothing logged by default.</p></div>
+    <div class="card" style="padding:26px"><h2 style="font-size:28px">Consent &amp; dignity</h2><p style="font-size:23px;margin-top:8px">The older adult switches it on themselves and can stop it any time with a big STOP button. No remote watching by caregivers. Respectful wording.</p></div>
+    <div class="card" style="padding:26px"><h2 style="font-size:28px">AI mistakes</h2><p style="font-size:23px;margin-top:8px">Verified scripts first; AI marked in purple and hedged; irreversible actions always need a spoken “yes”.</p></div>
+    <div class="card" style="padding:26px"><h2 style="font-size:28px">Not spyware</h2><p style="font-size:23px;margin-top:8px">No remote viewing, minimal uploads, open-source code anyone can audit.</p></div>
+    <div class="card" style="padding:26px"><h2 style="font-size:28px">Accessibility</h2><p style="font-size:23px;margin-top:8px">46 px banners, high contrast, spoken steps, movable Help button. Still to test: hearing, vision, tremor and cognitive needs; more languages; low-cost phones.</p></div>
+    <div class="card" style="padding:26px"><h2 style="font-size:28px">Platform &amp; app changes</h2><p style="font-size:23px;margin-top:8px">Follow Google Play's accessibility disclosure rules [22]; recipe health checks catch app updates.</p></div>
+  </div>
+  <p style="margin-top:40px;font-size:36px;font-weight:800">Point, don't press. <span style="color:var(--orange)">Help that teaches, protects, and never asks for the keys.</span></p>
+  <div class="foot"><span>[22] Google Play Console Help, Use of the AccessibilityService API · Repo: github.com/ahsash1/ElderAssist</span><span>12</span></div>
+</section>
+
+<!-- APPENDIX REFERENCES -->
+<section class="slide" style="padding-top:64px">
+  <div class="kicker">Appendix</div>
+  <h1 style="font-size:46px">References</h1>
+  <ol style="columns:2;column-gap:60px;margin:26px 0 0 30px;font-size:17.5px;line-height:1.38">
+    <li style="font-size:17.5px">WHO. Ageing and health (fact sheet), 1 Oct 2025.</li>
+    <li style="font-size:17.5px">WHO. Mental health of older adults (fact sheet), 20 Jul 2026.</li>
+    <li style="font-size:17.5px">WHO. Social connection linked to improved health and reduced risk of early death (news release), 30 Jun 2025.</li>
+    <li style="font-size:17.5px">Pew Research Center. What we know about internet use, smartphone ownership and digital divides in the U.S., 8 Jan 2026.</li>
+    <li style="font-size:17.5px">Eurostat. Digital skills in 2023: impact of education and age, 22 Feb 2024.</li>
+    <li style="font-size:17.5px">FBI Internet Crime Complaint Center. 2025 IC3 Annual Report (Elder Fraud, pp. 44–47), 2026.</li>
+    <li style="font-size:17.5px">U.S. FTC. Protecting Older Consumers 2025–2026, 19 Oct 2026.</li>
+    <li style="font-size:17.5px">National Alliance for Caregiving &amp; AARP. Caregiving in the US 2025.</li>
+    <li style="font-size:17.5px">Chattopadhyay &amp; Mubashshira. Technology Caregiving… arXiv:2608.23751, 2026.</li>
+    <li style="font-size:17.5px">Pang et al. Technology Adoption and Learning Preferences for Older Adults. CHI 2021. doi:10.1145/3411764.3445702</li>
+    <li style="font-size:17.5px">Jin, Hu, Wei &amp; Fan. Synapse. Proc. ACM IMWUT 6(3), 2022. doi:10.1145/3550321</li>
+    <li style="font-size:17.5px">Fang, Zhang, Ni, Hui &amp; Wang. GuideMe. CHI 2026. doi:10.1145/3772318.3791448</li>
+    <li style="font-size:17.5px">AppAgent: Multimodal Agents as Smartphone Users. arXiv:2312.13771, 2023.</li>
+    <li style="font-size:17.5px">AutoDroid: LLM-powered Task Automation in Android. arXiv:2308.15272, 2023.</li>
+    <li style="font-size:17.5px">Google. Android's Agentic Future: Building Gemini Intelligence…, 12 May 2026; Gemini Apps Help, multi-step tasks in select Android apps.</li>
+    <li style="font-size:17.5px">U.S. FTC Consumer Advice. How To Spot, Avoid, and Report Tech Support Scams.</li>
+    <li style="font-size:17.5px">Apple. About Assistive Access on iPhone.</li>
+    <li style="font-size:17.5px">Samsung. Using Easy Mode on my Samsung Phone.</li>
+    <li style="font-size:17.5px">Lively. Jitterbug smartphones for seniors (product pages).</li>
+    <li style="font-size:17.5px">TechRadar. GrandPad senior tablet review.</li>
+    <li style="font-size:17.5px">BaldPhone (github.com/UriahShaulMandel/BaldPhone); Elder Launcher (github.com/itsarjunsinh/elder_launcher).</li>
+    <li style="font-size:17.5px">Google Play Console Help. Use of the AccessibilityService API.</li>
+    <li style="font-size:17.5px">Roque &amp; Boot. The Mobile Device Proficiency Questionnaire. J. Applied Gerontology, 2018. PMID 27255686.</li>
+    <li style="font-size:17.5px">Anthropic. Claude API pricing (checked 2 Dec 2026).</li>
+  </ol>
+  <p class="muted" style="margin-top:18px;font-size:19px">Full URLs in the proposal PDF. AI disclosure: research and drafting assisted by Claude (Anthropic) via Claude Code; all figures checked against sources by the team. Runtime AI in the prototype: Claude Haiku 4.5, GPT-4o mini.</p>
+  <div class="foot"><span>ElderAssist · FRONTIER//26 SPARK</span><span>13</span></div>
+</section>
+
+</body></html>

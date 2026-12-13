@@ -37,16 +37,23 @@ android {
         versionCode = 1
         versionName = "1.0"
 
-        // For the optional LLM Lost-rescue feature; blank/missing leaves it inert. Read from
-        // local.properties (gitignored), never committed or hardcoded.
-        val localProps = Properties()
-        val localPropsFile = rootProject.file("local.properties")
-        if (localPropsFile.exists()) {
-            localProps.load(localPropsFile.inputStream())
+        // Optional AI features (Lost rescue, Help). A blank or missing key leaves them inert, and
+        // the app still guides step by step. Keys are read from .env or local.properties, both
+        // gitignored, and are never committed or hardcoded. .env wins if both set the same key.
+        val secrets = Properties()
+        rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { secrets.load(it) }
+        rootProject.file(".env").takeIf { it.exists() }?.readLines()?.forEach { line ->
+            val trimmed = line.trim()
+            if (trimmed.isEmpty() || trimmed.startsWith("#") || !trimmed.contains("=")) return@forEach
+            val key = trimmed.substringBefore("=").trim()
+            val value = trimmed.substringAfter("=").trim().removeSurrounding("\"")
+            when (key) {
+                "ANTHROPIC_API_KEY" -> secrets.setProperty("llmApiKey", value)
+                "OPENAI_API_KEY" -> secrets.setProperty("openAiApiKey", value)
+            }
         }
-        buildConfigField("String", "LLM_API_KEY", "\"${localProps.getProperty("llmApiKey", "")}\"")
-        // For the Help feature's OpenAI call; same pattern, blank/missing leaves it inert.
-        buildConfigField("String", "OPENAI_API_KEY", "\"${localProps.getProperty("openAiApiKey", "")}\"")
+        buildConfigField("String", "LLM_API_KEY", "\"${secrets.getProperty("llmApiKey", "")}\"")
+        buildConfigField("String", "OPENAI_API_KEY", "\"${secrets.getProperty("openAiApiKey", "")}\"")
     }
     packaging {
         resources {

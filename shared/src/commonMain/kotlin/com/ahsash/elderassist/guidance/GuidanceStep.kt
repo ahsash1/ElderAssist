@@ -9,6 +9,15 @@ data class GuidanceStep(
     val optional: Boolean = false,
     /** Spoken if the step's element hasn't been found for a while. */
     val scrollHint: String? = null,
+    /**
+     * Screen-context guards, for labels that repeat across screens (e.g. Settings shows a "Wi-Fi"
+     * row on the Connections screen AND a "Wi-Fi" title on the Wi-Fi screen itself). If
+     * [onlyWhenScreenShows] is non-empty, the step only counts as found when at least one of
+     * those is also visible. If anything in [notWhenScreenShows] is visible, the step is treated
+     * as not on this screen, so the engine can move on to a later step.
+     */
+    val onlyWhenScreenShows: List<Matcher> = emptyList(),
+    val notWhenScreenShows: List<Matcher> = emptyList(),
 )
 
 data class GuidanceTask(

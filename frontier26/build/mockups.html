@@ -1,0 +1,79 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Overlay mockups</title>
+<style>
+  :root{--ink:#1B1F24;--muted:#5A5F68;--orange:#E8590C;--purple:#6A1B9A;--red:#C62828;--blue:#1976D2;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1500px;height:900px;background:#FBF8F3;font-family:Inter,'DejaVu Sans',sans-serif;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+  .row{display:flex;gap:70px;align-items:flex-start}
+  .col{display:flex;flex-direction:column;align-items:center;gap:18px}
+  .cap{font-size:24px;font-weight:700;text-align:center;max-width:380px}
+  .cap span{display:block;font-size:18px;font-weight:500;color:var(--muted);margin-top:4px}
+  .phone{width:340px;height:690px;border-radius:44px;background:#111;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+  .screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#fff}
+  .status{height:34px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:13px;font-weight:600;color:#333}
+  .app{padding:10px 18px}
+  .appname{font-size:13px;font-weight:700;color:#888;letter-spacing:1px;margin-bottom:10px}
+  .map{height:190px;border-radius:16px;background:repeating-linear-gradient(45deg,#E9EEF2 0 14px,#F2F5F8 14px 28px);margin-bottom:16px}
+  .search{position:relative;height:52px;border-radius:12px;background:#F0F0F0;display:flex;align-items:center;padding:0 16px;font-size:18px;font-weight:600;color:#333}
+  .item{height:46px;border-bottom:1px solid #eee;display:flex;align-items:center;font-size:15px;color:#555}
+  .opt{height:64px;border:1px solid #e3e3e3;border-radius:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;padding:0 14px;font-size:16px;font-weight:600}
+  .opt small{font-weight:500;color:#777}
+  .btn{height:52px;border-radius:12px;background:#222;color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:14px}
+  .ring{position:absolute;border-radius:50%;border:5px solid;}
+  .banner{position:absolute;left:16px;right:16px;border-radius:16px;padding:16px 16px;color:#fff;font-size:19px;line-height:1.3;font-weight:700}
+  .help{position:absolute;right:14px;bottom:20px;background:var(--blue);color:#fff;font-weight:700;font-size:15px;padding:9px 16px;border-radius:4px}
+  .note{font-size:17px;color:var(--muted)}
+</style></head>
+<body>
+<div class="row">
+  <!-- 1 verified -->
+  <div class="col">
+    <div class="phone"><div class="screen">
+      <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="app">
+        <div class="appname">RIDE APP</div>
+        <div class="map"></div>
+        <div class="search" id="s1">Where to?</div>
+        <div class="item">Home</div><div class="item">Clinic</div>
+      </div>
+      <div class="ring" style="left:116px;top:259px;width:84px;height:84px;border-color:var(--orange);background:rgba(255,106,0,.08)"></div>
+      <div class="banner" style="bottom:72px;background:rgba(33,33,33,.94)">Tap the search box at the top, type where you're going, then tap the matching address in the list.</div>
+      <div class="help">Help</div>
+    </div></div>
+    <div class="cap">Verified step<span>Orange ring on the exact target, instruction shown and spoken</span></div>
+  </div>
+  <!-- 2 AI -->
+  <div class="col">
+    <div class="phone"><div class="screen">
+      <div class="status"><span>9:42</span><span>●●● ▮</span></div>
+      <div class="app">
+        <div class="appname">RIDE APP</div>
+        <div class="banner" style="position:relative;left:0;right:0;top:0;background:rgba(81,45,168,.94);margin-bottom:16px">I'm not certain, but try: tap “Choose a ride”.</div>
+        <div class="opt">Standard <small>4 min</small></div>
+        <div class="opt">Large <small>7 min</small></div>
+        <div class="opt">Comfort <small>6 min</small></div>
+        <div class="btn" style="background:#F0F0F0;color:#333">Choose a ride</div>
+      </div>
+      <div class="ring" style="left:116px;top:377px;width:84px;height:84px;border-color:var(--purple);background:rgba(179,136,255,.10)"></div>
+      <div class="help">Help</div>
+    </div></div>
+    <div class="cap">AI suggestion when lost<span>Purple ring and hedged wording, so a guess never looks like a fact</span></div>
+  </div>
+  <!-- 3 confirm -->
+  <div class="col">
+    <div class="phone"><div class="screen">
+      <div class="status"><span>9:43</span><span>●●● ▮</span></div>
+      <div class="app">
+        <div class="appname">RIDE APP</div>
+        <div class="map" style="height:250px"></div>
+        <div class="opt">Standard <small>AED 32–41</small></div>
+        <div class="btn">Request ride</div>
+      </div>
+      <div class="banner" style="top:140px;bottom:auto;background:rgba(81,45,168,.96)">This will request a ride. Say <u>yes</u> to confirm, or say <u>no</u> to cancel.</div>
+      <div class="help">Help</div>
+    </div></div>
+    <div class="cap">Safety gate<span>Irreversible or paid actions need a spoken “yes”; anything unclear means no</span></div>
+  </div>
+</div>
+<div class="note">Illustrative mockup recreated from the prototype's code (colours, wording, layout). Not a device screenshot; generic app shown.</div>
+</body></html>

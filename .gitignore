@@ -21,3 +21,15 @@ node_modules/
 # Device capture dumps and local run logs
 guidance_capture.txt
 run_*.log
+
+# Secrets: API keys live here, never in git (see .env.example)
+.env
+.env.*
+!.env.example
+
+# Built web demo (CI builds it for GitHub Pages)
+webDemo/dist/
+
+# Hackathon visuals (sources + rendered images) are kept in git
+!frontier26/build/
+!frontier26/spark/build/

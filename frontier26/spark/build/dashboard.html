@@ -1,0 +1,92 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>HerdAhead response map</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1600px;height:900px;background:#FBF8F3;font-family:Inter,'DejaVu Sans',sans-serif;color:#1B1F24;padding:30px}
+  .win{width:100%;height:100%;background:#fff;border:2px solid #D9D3C7;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1fr 430px;grid-template-rows:64px 1fr}
+  .top{grid-column:1/3;display:flex;align-items:center;justify-content:space-between;padding:0 26px;background:#1F2933;color:#fff}
+  .top b{font-size:22px}.top span{font-size:16px;color:#C9D1D9}
+  .live{background:#C62828;color:#fff;font-weight:800;font-size:14px;padding:5px 12px;border-radius:999px;margin-right:12px}
+  .side{border-left:2px solid #E2DCD0;padding:22px 24px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+  .card{border:2px solid #E2DCD0;border-radius:14px;padding:14px 16px}
+  .card h3{font-size:15px;text-transform:uppercase;letter-spacing:1px;color:#5A5F68;margin-bottom:8px}
+  .card p,.card li{font-size:16.5px;line-height:1.4}
+  .card ul{list-style:none}
+  .thumb{height:118px;border-radius:10px;background:linear-gradient(160deg,#4E5B3A,#2F3A24);position:relative;margin-top:8px;overflow:hidden}
+  .thumb .bx{position:absolute;border:3px solid #FFC107;border-radius:4px}
+  .thumb small{position:absolute;left:8px;bottom:6px;color:#fff;font-size:12.5px;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:4px}
+  .bar{height:12px;border-radius:6px;background:#EEE;overflow:hidden;margin-top:6px}
+  .bar i{display:block;height:100%;background:#2E7D32}
+</style></head>
+<body><div class="win">
+  <div class="top"><div><span class="live">LIVE</span><b>HerdAhead · response map</b></div><span>Illustrative mockup · invented places and numbers · 05:33</span></div>
+  <svg viewBox="0 0 1110 776" width="100%" height="100%" style="display:block;background:#EAF0E2" font-family="Inter, 'DejaVu Sans', sans-serif">
+    <defs>
+      <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C62828"/></marker>
+    </defs>
+    <!-- forest -->
+    <path d="M0,0 L520,0 C470,120 380,170 360,280 C340,400 250,470 0,520 Z" fill="#C7D9B5"/>
+    <text x="40" y="60" font-size="22" font-weight="700" fill="#4E6B3A">Reserve forest</text>
+    <!-- stream -->
+    <path d="M120,560 C260,470 330,400 420,330 C520,250 640,230 760,120 C820,60 860,20 900,0" stroke="#7FB3D5" stroke-width="10" fill="none"/>
+    <!-- roads -->
+    <path d="M0,700 C250,640 520,600 780,520 C900,480 1010,470 1110,470" stroke="#fff" stroke-width="16" fill="none"/>
+    <path d="M0,700 C250,640 520,600 780,520 C900,480 1010,470 1110,470" stroke="#D5C8A8" stroke-width="2" fill="none"/>
+    <path d="M640,776 C650,650 690,520 760,420 C820,330 930,280 1110,250" stroke="#fff" stroke-width="12" fill="none"/>
+    <text x="830" y="315" font-size="15" fill="#6B6458" font-weight="600" transform="rotate(-18 830 315)">school road</text>
+    <!-- path cone -->
+    <path d="M470,360 L800,180 L870,420 Z" fill="#C62828" fill-opacity=".12" stroke="#C62828" stroke-dasharray="7 6" stroke-width="2"/>
+    <!-- hamlets -->
+    <g font-size="17" font-weight="700">
+      <circle cx="760" cy="330" r="34" fill="#C62828" fill-opacity=".85"/><rect x="680" y="372" width="170" height="46" rx="8" fill="#fff" stroke="#C62828" stroke-width="2"/><text x="692" y="391" fill="#C62828">Kallar</text>
+      <text x="692" y="410" font-size="13.5" font-weight="600" fill="#C62828">ALERTED · ETA ~30 min</text>
+      <circle cx="940" cy="560" r="30" fill="#8A8F98"/><text x="905" y="615" fill="#4A4F58">Mettu</text>
+      <text x="880" y="633" font-size="13.5" font-weight="600" fill="#4A4F58">not in path · no call</text>
+      <circle cx="300" cy="640" r="30" fill="#8A8F98"/><text x="255" y="694" fill="#4A4F58">Puliyur</text>
+      <text x="230" y="712" font-size="13.5" font-weight="600" fill="#4A4F58">not in path · no call</text>
+    </g>
+    <!-- cameras -->
+    <g font-size="13.5" font-weight="700" fill="#1B1F24">
+      <rect x="402" y="380" width="26" height="20" rx="4" fill="#1F2933"/><text x="384" y="420">CAM-04</text>
+      <rect x="600" y="180" width="26" height="20" rx="4" fill="#1F2933"/><text x="584" y="172">CAM-07</text>
+      <rect x="200" y="520" width="26" height="20" rx="4" fill="#1F2933"/><text x="180" y="512">CAM-02</text>
+      <rect x="980" y="200" width="26" height="20" rx="4" fill="#8A8F98"/><text x="960" y="192" fill="#8A8F98">CAM-09 offline</text>
+    </g>
+    <!-- track -->
+    <circle cx="430" cy="375" r="13" fill="#FFC107" stroke="#1B1F24" stroke-width="2"/>
+    <circle cx="560" cy="318" r="13" fill="#C77700" stroke="#1B1F24" stroke-width="2"/>
+    <path d="M440,370 L548,323" stroke="#C62828" stroke-width="5" fill="none"/>
+    <path d="M572,312 L680,266" stroke="#C62828" stroke-width="5" stroke-dasharray="10 7" fill="none" marker-end="url(#a)"/>
+    <g font-size="14" font-weight="600" fill="#1B1F24">
+      <rect x="300" y="300" width="138" height="44" rx="8" fill="#fff" stroke="#D9D3C7"/>
+      <text x="310" y="318">05:12 CAM-04</text><text x="310" y="336">~6 elephants</text>
+      <rect x="420" y="200" width="160" height="44" rx="8" fill="#fff" stroke="#D9D3C7"/>
+      <text x="430" y="218">05:31 missed call</text><text x="430" y="236">Kallar report line</text>
+    </g>
+    <!-- legend -->
+    <g font-size="14.5" fill="#1B1F24">
+      <rect x="20" y="730" width="660" height="34" rx="8" fill="#fff" stroke="#D9D3C7"/>
+      <rect x="34" y="740" width="18" height="14" rx="3" fill="#1F2933"/><text x="58" y="752">camera node</text>
+      <circle cx="170" cy="747" r="8" fill="#FFC107" stroke="#1B1F24"/><text x="184" y="752">camera sighting</text>
+      <circle cx="330" cy="747" r="8" fill="#C77700" stroke="#1B1F24"/><text x="344" y="752">resident report</text>
+      <rect x="480" y="740" width="22" height="14" fill="#C62828" fill-opacity=".2" stroke="#C62828" stroke-dasharray="4 3"/><text x="510" y="752">predicted path</text>
+    </g>
+  </svg>
+  <div class="side">
+    <div class="card"><h3>Active herd · track #118</h3>
+      <p><b>~6 elephants</b>, heading <b>north-east</b><br>2 sightings (1 camera, 1 resident)</p>
+      <div class="thumb"><div class="bx" style="left:40px;top:40px;width:70px;height:56px"></div><div class="bx" style="left:130px;top:46px;width:62px;height:52px"></div><div class="bx" style="left:210px;top:52px;width:40px;height:36px"></div><small>CAM-04 · 05:12 · elephant 0.94</small></div>
+    </div>
+    <div class="card"><h3>Alerts sent 05:32</h3>
+      <ul><li>Kallar: 212 voice calls · 212 SMS · beacon ON</li><li style="color:#5A5F68">Mettu, Puliyur: not in path</li></ul>
+    </div>
+    <div class="card"><h3>Replies so far</h3>
+      <p>Saw elephants (1): <b>9</b> · Didn't (2): <b>31</b></p>
+      <p style="font-size:14.5px;color:#5A5F68">Early replies; herd hasn't reached Kallar yet</p>
+    </div>
+    <div class="card"><h3>Node health</h3>
+      <p>CAM-04 · 87% false-alarm-free (30 days)</p><div class="bar"><i style="width:87%"></i></div>
+      <p style="margin-top:8px">CAM-09 offline since 02:10 → check</p>
+    </div>
+  </div>
+</div></body></html>

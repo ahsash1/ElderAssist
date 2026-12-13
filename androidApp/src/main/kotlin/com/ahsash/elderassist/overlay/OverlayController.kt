@@ -44,6 +44,14 @@ class OverlayController(private val service: AccessibilityService) {
         view.message = message
     }
 
+    /** The step's instruction with no ring: its target isn't on this screen (yet). */
+    fun showInstructionOnly(message: String) {
+        ensureAttached()
+        view.mode = OverlayView.Mode.POINTING
+        view.targetRect = null
+        view.message = message
+    }
+
     /** Lower-confidence LLM guess, visually distinct (purple) from a verified matcher-based [showPointing]. */
     fun showAiSuggestion(element: ScreenElement, message: String) {
         ensureAttached()
@@ -71,7 +79,7 @@ class OverlayController(private val service: AccessibilityService) {
         ensureAttached()
         view.mode = OverlayView.Mode.LOST
         view.targetRect = null
-        view.message = "Lost track of where we are. Try going back or opening the app again."
+        view.message = "Lost track of where we are. Try going back, or pull down from the top and tap Ask someone."
     }
 
     fun showFinished() {
@@ -79,6 +87,14 @@ class OverlayController(private val service: AccessibilityService) {
         view.mode = OverlayView.Mode.FINISHED
         view.targetRect = null
         view.message = "All done!"
+    }
+
+    /** Scam pause (see ScamGuard): a calm banner asking the person to stop and check first. */
+    fun showScamPause(message: String) {
+        ensureAttached()
+        view.mode = OverlayView.Mode.SCAM_PAUSE
+        view.targetRect = null
+        view.message = message
     }
 
     fun hide() {

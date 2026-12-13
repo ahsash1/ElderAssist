@@ -27,4 +27,17 @@ class ConfirmationMatcherTest {
         assertFalse(ConfirmationMatcher.isAffirmative(""))
         assertFalse(ConfirmationMatcher.isAffirmative("   "))
     }
+
+    @Test
+    fun `negation or hesitation always wins over an affirmative word`() {
+        // Regressions: each of these contains an affirmative word ("sure", "confirm", "ok",
+        // "yes", "do it") and used to be read as YES.
+        assertFalse(ConfirmationMatcher.isAffirmative("I'm not sure"))
+        assertFalse(ConfirmationMatcher.isAffirmative("no, don't confirm"))
+        assertFalse(ConfirmationMatcher.isAffirmative("it's not ok"))
+        assertFalse(ConfirmationMatcher.isAffirmative("yes... no wait"))
+        assertFalse(ConfirmationMatcher.isAffirmative("don't do it"))
+        assertFalse(ConfirmationMatcher.isAffirmative("maybe later"))
+        assertFalse(ConfirmationMatcher.isAffirmative("hold on"))
+    }
 }

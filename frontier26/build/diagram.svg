@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="780" viewBox="0 0 1600 780" font-family="Inter, 'DejaVu Sans', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3A3F47"/>
+    </marker>
+    <marker id="arrP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6A1B9A"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8A8F98"/>
+    </marker>
+    <style>
+      .lane { fill:#F4F1EA; stroke:#D9D3C7; stroke-width:2; }
+      .laneAI { fill:#F3ECF7; stroke:#D7C3E3; stroke-width:2; }
+      .laneT { font-size:20px; font-weight:700; fill:#5A5F68; letter-spacing:.5px; }
+      .box { fill:#FFFFFF; stroke:#2B3038; stroke-width:2.5; }
+      .boxO { fill:#FFF4EC; stroke:#E8590C; stroke-width:3; }
+      .boxP { fill:#FFFFFF; stroke:#6A1B9A; stroke-width:2.5; }
+      .boxS { fill:#FFF1F0; stroke:#C62828; stroke-width:3; }
+      .prop { fill:#FFFFFF; stroke:#8A8F98; stroke-width:2.5; stroke-dasharray:9 7; }
+      .t { font-size:21px; font-weight:700; fill:#1B1F24; }
+      .s { font-size:16.5px; fill:#4A4F58; }
+      .sp { font-size:16.5px; fill:#6A1B9A; }
+      .tp { font-size:20px; font-weight:700; fill:#5A5F68; }
+      .ln { stroke:#3A3F47; stroke-width:2.5; fill:none; }
+      .lnP { stroke:#6A1B9A; stroke-width:2.5; fill:none; }
+      .lnG { stroke:#8A8F98; stroke-width:2.5; fill:none; stroke-dasharray:8 6; }
+      .lbl { font-size:15.5px; fill:#3A3F47; font-weight:600; }
+      .lblP { font-size:15.5px; fill:#6A1B9A; font-weight:600; }
+    </style>
+  </defs>
+
+  <!-- Lanes -->
+  <rect class="lane" x="20" y="20" width="1080" height="640" rx="22"/>
+  <text class="laneT" x="44" y="56">ON THE PHONE · NO NETWORK NEEDED</text>
+  <rect class="laneAI" x="1124" y="20" width="456" height="640" rx="22"/>
+  <text class="laneT" x="1148" y="56" fill="#6A1B9A">ONLY WHEN NEEDED · AI</text>
+
+  <!-- Row 1 -->
+  <rect class="box" x="44" y="90" width="230" height="112" rx="14"/>
+  <text class="t" x="62" y="128">1 · Ask</text>
+  <text class="s" x="62" y="156">Taps Help or a task card</text>
+  <text class="s" x="62" y="180">and says “I need a ride”</text>
+
+  <rect class="box" x="314" y="90" width="230" height="112" rx="14"/>
+  <text class="t" x="332" y="128">Voice task matcher</text>
+  <text class="s" x="332" y="156">Plain words → task</text>
+  <text class="s" x="332" y="180">(deterministic, no AI)</text>
+
+  <rect class="box" x="584" y="90" width="230" height="112" rx="14"/>
+  <text class="t" x="602" y="128">Verified task library</text>
+  <text class="s" x="602" y="156">Step scripts checked</text>
+  <text class="s" x="602" y="180">against real screens</text>
+
+  <rect class="prop" x="854" y="90" width="226" height="112" rx="14"/>
+  <text class="tp" x="872" y="128">Community recipes</text>
+  <text class="s" x="872" y="156">Helpers record once,</text>
+  <text class="s" x="872" y="180">reviewers verify, all share</text>
+
+  <line class="ln" x1="274" y1="146" x2="310" y2="146" marker-end="url(#arr)"/>
+  <line class="ln" x1="544" y1="146" x2="580" y2="146" marker-end="url(#arr)"/>
+  <line class="lnG" x1="854" y1="146" x2="818" y2="146" marker-end="url(#arrG)"/>
+
+  <!-- Row 2 -->
+  <rect class="box" x="314" y="300" width="230" height="130" rx="14"/>
+  <text class="t" x="332" y="338">Screen reader</text>
+  <text class="s" x="332" y="366">Android accessibility API</text>
+  <text class="s" x="332" y="390">reads any app's buttons</text>
+  <text class="s" x="332" y="414">and labels</text>
+
+  <rect class="box" x="584" y="290" width="230" height="150" rx="14"/>
+  <text class="t" x="602" y="328">2 · Guidance engine</text>
+  <text class="s" x="602" y="356">Finds the next target</text>
+  <text class="s" x="602" y="380">Pointing → Stuck (8 s)</text>
+  <text class="s" x="602" y="404">→ Lost (15 s) → Done</text>
+  <text class="s" x="602" y="428">Pure Kotlin · unit-tested</text>
+
+  <rect class="boxO" x="854" y="290" width="226" height="150" rx="14"/>
+  <text class="t" x="872" y="328">3 · Point &amp; speak</text>
+  <text class="s" x="872" y="356">Orange ring on the</text>
+  <text class="s" x="872" y="380">exact button, big banner,</text>
+  <text class="s" x="872" y="404">instruction read aloud</text>
+
+  <line class="ln" x1="699" y1="202" x2="699" y2="286" marker-end="url(#arr)"/>
+  <line class="ln" x1="544" y1="365" x2="580" y2="365" marker-end="url(#arr)"/>
+  <line class="ln" x1="814" y1="365" x2="850" y2="365" marker-end="url(#arr)"/>
+
+  <!-- loop back: user taps -->
+  <path class="ln" d="M967,440 L967,500 L429,500 L429,434" marker-end="url(#arr)"/>
+  <rect x="560" y="484" width="300" height="32" rx="8" fill="#F4F1EA"/>
+  <text class="lbl" x="574" y="506">4 · User taps → new screen</text>
+
+  <!-- Proposed row 3 -->
+  <rect class="prop" x="44" y="300" width="230" height="130" rx="14"/>
+  <text class="tp" x="62" y="338">Scam pause</text>
+  <text class="s" x="62" y="366">Spots known scam steps</text>
+  <text class="s" x="62" y="390">(remote-access install,</text>
+  <text class="s" x="62" y="414">gift cards) → “let's pause”</text>
+  <line class="lnG" x1="314" y1="365" x2="278" y2="365" marker-end="url(#arrG)"/>
+
+  <rect class="prop" x="584" y="550" width="230" height="92" rx="14"/>
+  <text class="tp" x="602" y="588">Fading support</text>
+  <text class="s" x="602" y="616">Point → hint → stand by</text>
+  <line class="lnG" x1="699" y1="550" x2="699" y2="516"/>
+
+  <!-- AI lane -->
+  <rect class="boxP" x="1148" y="90" width="408" height="120" rx="14"/>
+  <text class="t" x="1166" y="128" fill="#6A1B9A">5 · Rescue when lost</text>
+  <text class="sp" x="1166" y="156">One call, 3-second limit, purple ring,</text>
+  <text class="sp" x="1166" y="180">“I'm not certain, but try…”</text>
+
+  <rect class="boxP" x="1148" y="246" width="408" height="120" rx="14"/>
+  <text class="t" x="1166" y="284" fill="#6A1B9A">Help question</text>
+  <text class="sp" x="1166" y="312">Spoken question + screen labels →</text>
+  <text class="sp" x="1166" y="336">point · tell · act only if asked</text>
+
+  <rect class="boxS" x="1148" y="402" width="408" height="140" rx="14"/>
+  <text class="t" x="1166" y="440" fill="#C62828">6 · Safety gate</text>
+  <text class="s" x="1166" y="468">Irreversible or paid action? AI flag</text>
+  <text class="s" x="1166" y="492">OR human-verified button list →</text>
+  <text class="s" x="1166" y="516">must hear a spoken “yes”, else no</text>
+
+  <rect class="prop" x="1148" y="570" width="408" height="72" rx="14"/>
+  <text class="tp" x="1166" y="604">Ask a person</text>
+  <text class="s" x="1166" y="628">Text “where I'm stuck”: no remote control</text>
+
+  <path class="lnP" d="M790,290 L790,246 L1112,246 L1112,150 L1144,150" marker-end="url(#arrP)"/>
+  <text class="lblP" x="1010" y="236">Lost</text>
+  <path class="lnP" d="M1080,400 L1112,400 L1112,306 L1144,306" marker-end="url(#arrP)"/>
+  <text class="lblP" x="1040" y="468">Help</text>
+  <line class="lnP" x1="1352" y1="366" x2="1352" y2="398" marker-end="url(#arrP)"/>
+
+  <!-- Legend -->
+  <rect class="box" x="44" y="690" width="44" height="30" rx="6"/>
+  <text class="s" x="100" y="712">Built &amp; tested in the prototype</text>
+  <rect class="prop" x="380" y="690" width="44" height="30" rx="6"/>
+  <text class="s" x="436" y="712">Proposed in this submission</text>
+  <rect class="boxO" x="700" y="690" width="44" height="30" rx="6"/>
+  <text class="s" x="756" y="712">Orange = verified step</text>
+  <rect class="boxP" x="980" y="690" width="44" height="30" rx="6"/>
+  <text class="s" x="1036" y="712">Purple = AI suggestion (hedged)</text>
+  <text class="s" x="44" y="760" fill="#8A8F98">Step numbers follow the user's path. Only short screen text labels are sent to the AI, never images.</text>
+</svg>

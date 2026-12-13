@@ -1,0 +1,72 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>HerdAhead mockups</title>
+<style>
+  :root{--ink:#1B1F24;--muted:#5A5F68;--red:#C62828;--green:#2E7D32;--amber:#C77700;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1600px;height:700px;background:#FBF8F3;font-family:Inter,'DejaVu Sans',sans-serif;color:var(--ink);display:flex;align-items:flex-start;justify-content:center;gap:44px;padding-top:34px}
+  .col{display:flex;flex-direction:column;align-items:center;gap:18px;width:330px}
+  .cap{font-size:23px;font-weight:800;text-align:center}
+  .cap span{display:block;font-size:16.5px;font-weight:500;color:var(--muted);margin-top:4px;line-height:1.35}
+  /* basic feature phone */
+  .fp{width:250px;height:470px;border-radius:38px 38px 46px 46px;background:#2B2F36;padding:22px 18px;display:flex;flex-direction:column;align-items:center;box-shadow:0 16px 34px rgba(0,0,0,.18)}
+  .fp .scr{width:214px;height:250px;background:#E8EEE4;border-radius:6px;border:4px solid #14161A;padding:10px 11px;font-family:'DejaVu Sans Mono',monospace;font-size:14.5px;line-height:1.32;color:#111;overflow:hidden}
+  .fp .scr b{font-weight:800}
+  .fp .bar{display:flex;justify-content:space-between;font-size:11px;color:#333;margin-bottom:6px}
+  .keys{margin-top:20px;display:grid;grid-template-columns:repeat(3,58px);gap:10px 12px}
+  .k{height:36px;border-radius:12px;background:#454A53;color:#E9ECEF;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .k.g{background:#2E7D32}.k.r{background:#C62828}
+  .k.hi{outline:4px solid #FFC107}
+  .bubble{margin-top:2px;background:#fff;border-radius:10px;padding:8px 9px;font-family:Inter,'DejaVu Sans',sans-serif;font-size:13.5px;line-height:1.3}
+  /* beacon */
+  .beacon{position:relative;width:300px;height:560px}
+  .pole{position:absolute;left:142px;top:120px;width:16px;height:440px;background:#6B7079;border-radius:4px}
+  .lamp{position:absolute;left:100px;top:40px;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle at 40% 38%,#FFB4A8 0 14%,#F44336 40%,#B71C1C 80%);box-shadow:0 0 0 14px rgba(244,67,54,.22),0 0 0 34px rgba(244,67,54,.12)}
+  .sign{position:absolute;left:28px;top:200px;width:244px;background:#FFF8E1;border:5px solid #C77700;border-radius:12px;padding:14px;text-align:center}
+  .sign .h{font-size:21px;font-weight:900;color:#8A4B00;letter-spacing:.5px}
+  .sign p{font-size:15px;line-height:1.35;margin-top:8px}
+  .sign .num{margin-top:10px;font-size:15px;font-weight:800;background:#fff;border:2px dashed #C77700;border-radius:8px;padding:6px}
+  .ground{position:absolute;left:0;right:0;bottom:0;height:10px;background:#B9B2A4;border-radius:5px}
+</style></head>
+<body>
+
+<div class="col">
+  <div class="fp"><div class="scr">
+    <div class="bar"><span>▂▄▆ 2G</span><span>05:32</span></div>
+    <b>Incoming call</b><br>HerdAhead alert
+    <div class="bubble">🔊 <i>(spoken in Tamil / Kannada / Odia…)</i><br>"Elephants, about 6, near the stream crossing, <b>moving toward Kallar</b>. They may reach the <b>school road in about 30 minutes</b>. Stay inside."</div>
+  </div>
+  <div class="keys"><div class="k g">✆</div><div class="k">▲</div><div class="k r">✕</div><div class="k hi">1</div><div class="k hi">2</div><div class="k">3</div><div class="k">4</div><div class="k">5</div><div class="k">6</div></div></div>
+  <div class="cap">Voice call, local language<span>Only hamlets ahead of the herd. Ends with "Press 1 if you saw elephants, 2 if you didn't."</span></div>
+</div>
+
+<div class="col">
+  <div class="fp"><div class="scr">
+    <div class="bar"><span>▂▄▆ 2G</span><span>07:10</span></div>
+    <div class="bubble" style="border-left:5px solid var(--red)"><b>05:32 ELEPHANTS</b> ~6 at stream crossing, moving to Kallar. School road ~30 min. Stay inside.</div>
+    <div class="bubble" style="margin-top:8px;border-left:5px solid var(--green)"><b>07:10 ALL CLEAR</b> Kallar: no new sighting since 06:05. Herd last seen heading back to the forest.</div>
+  </div>
+  <div class="keys"><div class="k g">✆</div><div class="k">▲</div><div class="k r">✕</div><div class="k">1</div><div class="k">2</div><div class="k">3</div><div class="k">4</div><div class="k">5</div><div class="k">6</div></div></div>
+  <div class="cap">SMS alert, then "all clear"<span>The alert ends, so the next one is worth listening to.</span></div>
+</div>
+
+<div class="col">
+  <div class="fp"><div class="scr">
+    <div class="bar"><span>▂▄▆ 2G</span><span>05:31</span></div>
+    <b>Calling…</b><br>Kallar herd report
+    <div class="bubble">Rings once, hangs up.<br><b>Free.</b> The number tells HerdAhead <i>which hamlet</i> saw the herd.</div>
+    <div class="bubble" style="margin-top:8px">Optional call-back: "How many? Press 1 for one or two, 2 for a group."</div>
+  </div>
+  <div class="keys"><div class="k g hi">✆</div><div class="k">▲</div><div class="k r">✕</div><div class="k">1</div><div class="k">2</div><div class="k">3</div><div class="k">4</div><div class="k">5</div><div class="k">6</div></div></div>
+  <div class="cap">Report with a missed call<span>Works on any phone, no reading or data needed.</span></div>
+</div>
+
+<div class="col">
+  <div class="beacon">
+    <div class="pole"></div><div class="lamp"></div>
+    <div class="sign"><div class="h">RED LIGHT = ELEPHANTS NEAR</div><p>Flashing now: a herd is heading this way. Avoid this road until the light stops.</p><div class="num">Seen elephants? Give a missed call to the number on this board</div></div>
+    <div class="ground"></div>
+  </div>
+  <div class="cap">LED beacon at a junction<span>Switched on and off by the same alert. (Idea proven in Valparai.)</span></div>
+</div>
+
+</body></html>

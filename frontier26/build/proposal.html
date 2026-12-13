@@ -1,0 +1,393 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="../"><title>ElderAssist proposal</title><style>
+@page { size: A4; margin: 18mm 17mm 20mm; }
+body { font-family: Inter, 'DejaVu Sans', sans-serif; color: #1B1F24; font-size: 10.4pt; line-height: 1.5; }
+h1 { font-size: 26pt; margin: 0 0 6pt; letter-spacing: -.5px; }
+h1 + p strong { font-size: 12.5pt; color: #E8590C; }
+h2 { font-size: 15pt; margin: 22pt 0 6pt; padding-top: 6pt; border-top: 2px solid #E2DCD0; break-after: avoid; }
+h3 { font-size: 12pt; margin: 14pt 0 4pt; break-after: avoid; }
+p, li { margin: 0 0 6pt; }
+a { color: #1565C0; text-decoration: none; word-break: break-all; }
+blockquote { margin: 8pt 0; padding: 6pt 12pt; background: #FFF1E7; border-left: 4px solid #E8590C; color: #3A3F47; }
+table { border-collapse: collapse; width: 100%; margin: 8pt 0 10pt; font-size: 9pt; break-inside: auto; }
+th, td { border: 1px solid #D9D3C7; padding: 4pt 6pt; vertical-align: top; text-align: left; }
+th { background: #F4F1EA; }
+tr { break-inside: avoid; }
+img { width: 100%; margin: 6pt 0 2pt; break-inside: avoid; }
+p:has(img) + p em { color: #5A5F68; font-size: 9pt; }
+code { font-size: 9pt; background: #F4F1EA; padding: 0 3px; border-radius: 3px; }
+hr { border: 0; border-top: 1px solid #E2DCD0; margin: 10pt 0; }
+ol li { margin-bottom: 3pt; font-size: 9.2pt; }
+</style></head><body><h1>ElderAssist: point, don't press</h1>
+<p><strong>A voice-guided coach that shows older adults the next tap inside the apps they already use, and never presses a risky button for them.</strong></p>
+<p>FRONTIER//26 · SPARK (Ideathon) track · Proof of concept: <a href="https://github.com/ahsash1/ElderAssist">https://github.com/ahsash1/ElderAssist</a></p>
+<blockquote>
+<p>Draft prepared for the SPARK submission. Every statistic below comes from the numbered source in the References section. Section 8 explains which parts are already built and which are only proposed.</p>
+</blockquote>
+<hr />
+<h2>1. The problem</h2>
+<p>Everyday tasks have moved onto phones: booking a ride, seeing a doctor, paying a bill, joining a family video call. Researchers now call these <em>digital activities of daily living</em>. Older adults increasingly have to manage them through apps that were not designed with them in mind [9].</p>
+<p><strong>The population that needs this is large and growing.</strong> By 2030, one in six people in the world will be aged 60 or over, and that group is projected to reach 2.1 billion by 2050 [1].</p>
+<p><strong>Owning a phone is not the same as being able to use it.</strong> In the U.S., 78% of adults aged 65 and over own a smartphone, compared with 97% of adults under 50 [4]. In the EU, only 25% of women and 34% of men aged 65–74 had at least basic digital skills in 2023 [5]. Many older adults have the device but not the confidence or skills to get through an unfamiliar app.</p>
+<p><strong>Help usually depends on another person.</strong> A 2026 systematic review describes support for older adults' digital tasks as <em>technology caregiving</em>: relational and ongoing work, usually done by family. It carries a real burden, and that burden grows each time apps change [9]. It falls on a population of caregivers that is already stretched: 63 million Americans, one in four adults, provide ongoing care, up by 20 million since 2015 [8].</p>
+<p><strong>When trusted help isn't available, scammers fill the gap.</strong> In 2025 the FBI received 201,266 complaints from people aged 60 and over, reporting $7.748 billion in losses, up 59% on 2024 [6]. "Tech/customer support" fraud was their second-largest loss category, at roughly $1.04 billion [6]. The FTC found that older adults were over four times (324%) more likely than younger people to report losing money to a tech-support scam [7]. These scams pose as the helpful expert who will "fix your phone", typically by getting the victim to grant remote access [16].</p>
+<p><strong>Isolation is part of the picture too.</strong> WHO estimates that social isolation and loneliness affect about a quarter of older people [2]. Loneliness is linked to more than 871,000 deaths a year worldwide [3]. For someone in that position, a phone they can't operate is one more barrier to staying in touch.</p>
+<p><strong>The problem in one sentence:</strong> older adults are expected to do essential tasks in apps they find confusing, and their main options are to wait for a relative, hand control to a stranger, or give up.</p>
+<h2>2. Who it affects</h2>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>How the problem shows up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Older adults</strong> with a smartphone but low digital confidence</td>
+<td>Can't complete a task alone; feel dependent or embarrassed; are exposed to fake "help"</td>
+</tr>
+<tr>
+<td><strong>Family technology caregivers</strong></td>
+<td>Repeated calls and visits to walk a parent through the same screens; worry about scams [8, 9]</td>
+</tr>
+<tr>
+<td><strong>Clinics, transport and public services</strong> moving online</td>
+<td>People miss services because they can't book or check in through an app</td>
+</tr>
+<tr>
+<td><strong>Community organisations</strong> (libraries, senior centres, NGOs)</td>
+<td>Teach classes, but the help disappears once the learner is home alone with the phone</td>
+</tr>
+</tbody>
+</table>
+<p>Out of scope: ElderAssist does not address falls, medication adherence or medical monitoring. Those problems are real, but they need different tools. We focus on one problem: <strong>getting through an app, safely, without a person beside you.</strong></p>
+<h2>3. The solution</h2>
+<p>ElderAssist is an Android companion that sits on top of whatever app is open, as an <em>accessibility overlay</em>. Its design follows what older adults tell researchers they prefer: clear, step-by-step instructions [10, as summarised in 11].</p>
+<ol>
+<li><strong>Ask.</strong> The user taps a large floating <strong>Help</strong> button, or picks a task card, and says what they want in plain words: <em>"I need a ride."</em></li>
+<li><strong>Point.</strong> ElderAssist reads the current screen through Android's accessibility API and draws a pulsing ring around <strong>the exact button to tap next</strong>. It also shows the instruction in large, high-contrast text and reads it aloud.</li>
+<li><strong>Follow.</strong> After each tap it checks the new screen and moves to the next step. If the user switches to another app, guidance pauses and then picks up again when they come back.</li>
+<li><strong>Recover.</strong> If nothing matches for 8 seconds, it gives a hint. After 15 seconds it asks an AI model where the user has ended up. The answer is shown in a <strong>different colour</strong> (purple, not orange) and opens with <em>"I'm not certain, but try…"</em>, so a guess never looks like a fact.</li>
+<li><strong>Stay safe.</strong> ElderAssist <strong>points but does not press.</strong> It acts only when the user explicitly asks it to ("type that for me"). Any action that is irreversible or costs money needs a spoken <strong>"yes"</strong>. That requirement is triggered by the AI's own judgment <em>and</em> by a list of dangerous buttons that a person has checked for each app, such as a ride-request button.</li>
+</ol>
+<p><img alt="ElderAssist architecture and user flow" src="build/diagram.png" /></p>
+<p><em>Figure 1. How ElderAssist works. Solid boxes are built and tested in the proof of concept. Dashed boxes are proposed in this submission.</em></p>
+<p><img alt="Three overlay states: verified step, AI suggestion, safety gate" src="build/mockups.png" /></p>
+<p><em>Figure 2. What the user sees: a verified step (orange), an AI suggestion when lost (purple, hedged), and the safety gate. Illustrative mockups recreated from the prototype's code. These are not device screenshots, and a generic app is shown.</em></p>
+<h3>Key features</h3>
+<ul>
+<li><strong>Works inside the apps people already have.</strong> You don't need a special phone, tablet or simplified replacement app.</li>
+<li><strong>Voice in, voice and visuals out.</strong> Requests are spoken, and every instruction is both spoken and shown in large type.</li>
+<li><strong>Verified scripts first, AI second.</strong> Common tasks follow step lists checked against real app screens. AI only steps in when the user is lost or asks a free-form question, which keeps answers predictable and keeps costs low.</li>
+<li><strong>Confidence colours.</strong> Orange means "verified step"; purple means "AI suggestion". The user can always see how much to trust a prompt.</li>
+<li><strong>Human-verified safety gate.</strong> Payment, booking and sending buttons are blocked behind a spoken confirmation. ElderAssist never asks for remote access.</li>
+<li><strong>Help without a helper.</strong> ElderAssist doesn't need a family member or technician to take control of the screen, so a scammer has no "just let me in" opening.</li>
+</ul>
+<h2>4. What makes it original</h2>
+<p>Several tools try to help older adults with phones, but each one gives up something important (detail in the competitor scan, Appendix A):</p>
+<ul>
+<li><strong>Simplified phones and modes</strong> (Jitterbug, GrandPad, Apple Assistive Access, Samsung Easy Mode, open-source senior launchers) make the phone easier by <strong>replacing or hiding</strong> parts of it [17, 18, 19, 20, 21]. They don't help with the ordinary app someone actually needs, such as their clinic's booking app.</li>
+<li><strong>AI agents</strong> (Google's Gemini screen automation and research agents like AppAgent and AutoDroid) <strong>do the task for you</strong> [13, 14, 15]. That's convenient, but the user learns nothing and has to trust the agent with money and messages. Google's own help page lists <em>completing a purchase without your permission</em> among the mistakes the agent can make [15].</li>
+<li><strong>Remote support</strong> lets a human take control. It's the same channel that tech-support scammers exploit [7, 16].</li>
+<li><strong>Research prototypes</strong> come closest. <em>Synapse</em> (IMWUT 2022) shows overlay guidance recorded by a family "help-giver" [11], and <em>GuideMe</em> (CHI 2026) uses a vision-language model to guide older adults step by step [12]. Both show that in-context guidance works for this group. Neither is built around the safety and scam problems described above.</li>
+</ul>
+<p><strong>ElderAssist's contribution is the combination, with safety as the organising principle:</strong></p>
+<ol>
+<li><strong>Point, don't press.</strong> It teaches the user and leaves them in control by default, and acts only on explicit request.</li>
+<li><strong>A two-layer safety gate on irreversible actions.</strong> The AI's judgment is backed by a human-verified list of dangerous buttons for each app, plus a spoken "yes".</li>
+<li><strong>Verified first, AI second, with visible confidence.</strong> Deterministic scripts handle known tasks, and the AI handles everything else in a distinct colour with hedged wording.</li>
+<li><strong>Scam-resistant help.</strong> No remote access and no human in the loop, so there is no "let me in" step to exploit.</li>
+</ol>
+<p><strong>New in this proposal (not yet built):</strong></p>
+<ol start="5">
+<li><strong>Community-verified task library.</strong> A family member, librarian or volunteer records a task once with the built-in <em>Capture Mode</em>. A reviewer checks it, and it ships as a shared "recipe" for everyone. Opt-in health signals flag a recipe when an app update breaks it.</li>
+<li><strong>Scam pause.</strong> Because the overlay already understands the screen, it can watch for well-known scam steps, such as being told to install a remote-access app or buy gift cards, and calmly suggest pausing to check with a trusted person. Detection accuracy is an open research question, so we treat this as an experiment, not a promise.</li>
+<li><strong>Fading support.</strong> After a user completes a task several times, ElderAssist switches from pointing, to hints, to standing by. The aim is independence rather than permanent reliance. This follows the finding in the Synapse study that trial-and-error practice helped older adults make fewer mistakes later [11].</li>
+<li><strong>Ask a person, without giving away the phone.</strong> The user can send a family helper a short text description of <em>where</em> they're stuck, with no screen sharing or remote control.</li>
+</ol>
+<p>In our scan we did not find a product or open-source project that combines on-device pointing inside arbitrary apps, verified scripts with a visible AI fallback, and a human-verified confirmation gate for irreversible actions.</p>
+<h2>5. Feasibility</h2>
+<h3>What's already built (proof of concept)</h3>
+<p>The prototype was built in September 2026 at a JetBrains hackathon at NYU Abu Dhabi, where it placed 3rd of about 40 teams. It runs on a real Android phone. Code review and a test run on 2 Dec 2026 confirm the following:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accessibility service that reads any foreground app's screen and pauses when the user leaves the target app</td>
+<td>Built</td>
+</tr>
+<tr>
+<td>Guidance engine: step matching, <em>Pointing → Stuck (8 s) → Lost (15 s) → Finished</em>, optional steps</td>
+<td>Built, written in plain Kotlin with no Android dependencies, covered by unit tests</td>
+</tr>
+<tr>
+<td>Overlay: pulsing ring around the target, large banner (orange for verified, purple for AI, red for lost, green for done)</td>
+<td>Built</td>
+</tr>
+<tr>
+<td>Spoken instructions (text-to-speech) and voice task selection</td>
+<td>Built</td>
+</tr>
+<tr>
+<td>AI rescue when lost: one call, hard 3-second limit, hedged answer</td>
+<td>Built (Anthropic Claude Haiku 4.5)</td>
+</tr>
+<tr>
+<td>Free-form "Help" question with point / tell / act responses</td>
+<td>Built (OpenAI GPT-4o mini)</td>
+</tr>
+<tr>
+<td>Spoken yes/no confirmation gate and per-task list of irreversible actions</td>
+<td>Built; the yes/no matcher defaults to "no"</td>
+</tr>
+<tr>
+<td>Capture Mode for authoring new tasks from real screen dumps</td>
+<td>Built</td>
+</tr>
+<tr>
+<td>Task library</td>
+<td><strong>One verified task</strong> ("Get a ride" in a ride-hailing app). It deliberately stops before the real ride-request button</td>
+</tr>
+<tr>
+<td>Automated tests</td>
+<td><strong>18 JVM unit tests pass</strong> (16 guidance tests and 2 template tests)</td>
+</tr>
+</tbody>
+</table>
+<p>Size: about 2,600 lines of Kotlin across a Kotlin Multiplatform project (Android app plus a shared logic module).</p>
+<p><strong>Lessons from building it:</strong></p>
+<ul>
+<li>Some apps render screens that the accessibility API can't see. The team tried a clinic-booking app and a video-meeting app and dropped both because key screens came back empty. Task authors need to check each app first.</li>
+<li>Text that repeats across screens can stall a step script. The authoring guide in <code>Tasks.kt</code> documents how to avoid this.</li>
+</ul>
+<h3>Tech stack</h3>
+<p>Kotlin Multiplatform · Android AccessibilityService and overlay windows · Android SpeechRecognizer and TextToSpeech · Jetpack Compose (launcher) · LLM APIs, called only on the "lost" and "help" paths.</p>
+<h3>Cost</h3>
+<ul>
+<li><strong>The core path is free to run.</strong> Matching, pointing and speech all happen on the phone with no network calls.</li>
+<li><strong>AI calls are rare and small.</strong> A rescue call sends up to 60 short text labels from the screen. We estimate about 1,500 input tokens and 60 output tokens per call. At published prices for Claude Haiku 4.5 ($1 / $5 per million input / output tokens) that is about <strong>$0.002 per call</strong>. With the newer Claude Haiku 5.5 ($0.10 / $0.50) it is about <strong>$0.0002–0.0003</strong>, because its newer tokenizer produces up to about 30% more tokens for the same text [24]. These figures are our estimates, not measurements.</li>
+<li><strong>Before public release</strong> the API keys must move off the phone, because the prototype compiles them into the app. A small serverless proxy would hold them, add rate limits and strip personal data. Free hosting tiers are likely to cover a pilot, but we would confirm that before committing.</li>
+</ul>
+<h3>Rollout plan</h3>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Timing</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0. Prototype</td>
+<td>Done (Sep 2026)</td>
+<td>Engine, overlay, voice, AI rescue, safety gate, 1 verified task</td>
+</tr>
+<tr>
+<td>1. Harden</td>
+<td>Months 0–3</td>
+<td>Key proxy and redaction; one LLM provider; 10 common tasks (enlarge text, Wi-Fi, WhatsApp video call, ride booking, clinic check-in…); English and Arabic voices first; the in-app disclosure and consent screen required by Google Play [22]</td>
+</tr>
+<tr>
+<td>2. Pilot</td>
+<td>Months 3–6</td>
+<td>20–30 older adults through a senior centre or university community programme, with ethics approval and informed consent; measure the outcomes in Section 6</td>
+</tr>
+<tr>
+<td>3. Community</td>
+<td>Months 6–12</td>
+<td>Recipe library and reviewer workflow, fading support, helper message; scam-pause experiment; open-source release and partnerships with libraries and NGOs</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Impact</h2>
+<p><strong>Who benefits:</strong> older adults gain independence and confidence; family caregivers get fewer repeat "how do I…" calls; scammers lose a pretext; services reach people who would otherwise drop off.</p>
+<p><strong>How we'll measure it (pilot, Phase 2):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>Measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task success</td>
+<td>% of set tasks completed without human help, with vs. without ElderAssist</td>
+</tr>
+<tr>
+<td>Efficiency</td>
+<td>Time on task; number of wrong taps</td>
+</tr>
+<tr>
+<td>Skill growth</td>
+<td>Change on the Mobile Device Proficiency Questionnaire (MDPQ), a validated measure for older adults [23]</td>
+</tr>
+<tr>
+<td>Caregiver load</td>
+<td>Weekly count of "phone help" requests to family (short diary)</td>
+</tr>
+<tr>
+<td>Trust and safety</td>
+<td>Count of consequential actions taken without confirmation (target: zero); share of AI suggestions that were right</td>
+</tr>
+<tr>
+<td>Usability and confidence</td>
+<td>Standard usability questionnaire and a self-confidence rating after each session</td>
+</tr>
+</tbody>
+</table>
+<p>These are hypotheses for the pilot to test. We are not claiming any results yet.</p>
+<h2>7. Risks and ethics</h2>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Privacy.</strong> An accessibility service can see everything on screen.</td>
+<td>Matching runs on the phone. Only short text labels (no images) are sent, and only on the "lost" or "help" path. Numbers and emails are redacted before sending (Phase 1). Nothing is logged by default. Capture Mode is for task authors only and its dumps stay on the device. Our own prototype showed how easily raw screen dumps pick up personal details, which is why we treat them as sensitive data.</td>
+</tr>
+<tr>
+<td><strong>Consent and dignity</strong></td>
+<td>The older adult enables the service themselves and can stop it at any time with a large STOP button. Caregivers can't switch it on or watch remotely. Wording is respectful, never childish.</td>
+</tr>
+<tr>
+<td><strong>Wrong guidance or AI mistakes</strong></td>
+<td>Verified scripts come first. AI suggestions are visibly marked and hedged. Irreversible actions always need a spoken "yes".</td>
+</tr>
+<tr>
+<td><strong>Misuse as spyware</strong> (accessibility services are a known malware vector)</td>
+<td>No remote viewing, no data upload beyond the minimal AI call, and open-source code that anyone can audit.</td>
+</tr>
+<tr>
+<td><strong>Accessibility for seniors</strong></td>
+<td>Large type (46 px banners), high contrast, every instruction spoken, one step at a time, a movable Help button. Still to do: test with users who have hearing, vision, tremor and cognitive impairments, and with multiple languages and low-cost phones.</td>
+</tr>
+<tr>
+<td><strong>Platform policy</strong></td>
+<td>Google Play requires a prominent in-app disclosure and a policy declaration for apps using the AccessibilityService API [22]. We will follow that path rather than rely on any exemption.</td>
+</tr>
+<tr>
+<td><strong>Apps change</strong></td>
+<td>Opt-in recipe health signals and community review; the AI fallback covers the gap until a recipe is fixed.</td>
+</tr>
+<tr>
+<td><strong>Over-reliance</strong></td>
+<td>Fading support aims for independence (Section 4, item 7).</td>
+</tr>
+</tbody>
+</table>
+<h2>8. Roadmap</h2>
+<ul>
+<li><strong>Built:</strong> Section 5 table.</li>
+<li><strong>Next 3 months:</strong> safety and privacy hardening, 10 tasks, two languages, Play-ready consent flow.</li>
+<li><strong>3–6 months:</strong> ethics-approved pilot.</li>
+<li><strong>6–12 months:</strong> community recipe library, fading support, helper message, scam-pause experiment.</li>
+<li><strong>Later:</strong> on-device language models for the AI fallback (so screen text never leaves the phone), more languages, and an iOS version if Apple's accessibility APIs allow it.</li>
+</ul>
+<h2>9. References</h2>
+<ol>
+<li>World Health Organization. <em>Ageing and health</em> (fact sheet), 1 October 2025. <a href="https://www.who.int/news-room/fact-sheets/detail/ageing-and-health">https://www.who.int/news-room/fact-sheets/detail/ageing-and-health</a></li>
+<li>World Health Organization. <em>Mental health of older adults</em> (fact sheet), 20 July 2026. <a href="https://www.who.int/news-room/fact-sheets/detail/mental-health-of-older-adults">https://www.who.int/news-room/fact-sheets/detail/mental-health-of-older-adults</a></li>
+<li>World Health Organization. <em>Social connection linked to improved health and reduced risk of early death</em> (news release on the WHO Commission on Social Connection report), 30 June 2025. <a href="https://www.who.int/news/item/30-06-2025-social-connection-linked-to-improved-heath-and-reduced-risk-of-early-death">https://www.who.int/news/item/30-06-2025-social-connection-linked-to-improved-heath-and-reduced-risk-of-early-death</a></li>
+<li>Pew Research Center. <em>What we know about internet use, smartphone ownership and digital divides in the U.S.</em>, 8 January 2026 (survey of U.S. adults, Feb 5–June 18, 2025). <a href="https://www.pewresearch.org/short-reads/2026/01/08/internet-use-smartphone-ownership-digital-divides-in-u-s/">https://www.pewresearch.org/short-reads/2026/01/08/internet-use-smartphone-ownership-digital-divides-in-u-s/</a></li>
+<li>Eurostat. <em>Digital skills in 2023: impact of education and age</em>, 22 February 2024. <a href="https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20240222-1">https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20240222-1</a></li>
+<li>Federal Bureau of Investigation, Internet Crime Complaint Center. <em>2025 IC3 Annual Report</em> (Elder Fraud section, pp. 44–47), 2026. <a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf">https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf</a></li>
+<li>U.S. Federal Trade Commission. <em>Protecting Older Consumers 2025–2026: A Report of the Federal Trade Commission</em>, 19 October 2026. <a href="https://www.ftc.gov/reports/protecting-older-consumers-2025-2026-report-federal-trade-commission">https://www.ftc.gov/reports/protecting-older-consumers-2025-2026-report-federal-trade-commission</a></li>
+<li>National Alliance for Caregiving and AARP. <em>Caregiving in the US 2025</em>. <a href="https://www.caregiving.org/research/caregiving-in-the-us/">https://www.caregiving.org/research/caregiving-in-the-us/</a></li>
+<li>Chattopadhyay, D. &amp; Mubashshira, T. <em>Technology Caregiving: Reframing How Older Adults Are Supported in Everyday Digital Activities</em>. arXiv:2608.23751, 2026 (systematic review of 36 articles). <a href="https://arxiv.org/abs/2608.23751">https://arxiv.org/abs/2608.23751</a></li>
+<li>Pang, C., Wang, Z. C., McGrenere, J., Leung, R., Dai, J. &amp; Moffatt, K. <em>Technology Adoption and Learning Preferences for Older Adults: Evolving Perceptions, Ongoing Challenges, and Emerging Design Opportunities</em>. CHI 2021. doi:10.1145/3411764.3445702</li>
+<li>Jin, X., Hu, X., Wei, X. &amp; Fan, M. <em>Synapse: Interactive Guidance by Demonstration with Trial-and-Error Support for Older Adults to Use Smartphone Apps</em>. Proc. ACM IMWUT 6(3), Article 121, 2022. doi:10.1145/3550321 · <a href="https://arxiv.org/abs/2209.09596">https://arxiv.org/abs/2209.09596</a></li>
+<li>Fang, K., Zhang, J., Ni, S.-T., Hui, P. &amp; Wang, Y. <em>GuideMe: A VLM-Based System Assisting Independent Smartphone Learning for Older Adults</em>. CHI 2026. doi:10.1145/3772318.3791448</li>
+<li><em>AppAgent: Multimodal Agents as Smartphone Users</em>. arXiv:2312.13771, 2023. <a href="https://arxiv.org/abs/2312.13771">https://arxiv.org/abs/2312.13771</a></li>
+<li><em>AutoDroid: LLM-powered Task Automation in Android</em>. arXiv:2308.15272, 2023. <a href="https://arxiv.org/abs/2308.15272">https://arxiv.org/abs/2308.15272</a></li>
+<li>Google. <em>Android's Agentic Future: Building Gemini Intelligence on a Foundation of Security &amp; Privacy</em>, 12 May 2026, <a href="https://blog.google/security/android-gemini-intelligence-security-privacy/">https://blog.google/security/android-gemini-intelligence-security-privacy/</a>; and Gemini Apps Help, <em>Ask Gemini to handle your multi-step tasks in select Android apps</em>, <a href="https://support.google.com/gemini/answer/16940971">https://support.google.com/gemini/answer/16940971</a></li>
+<li>U.S. Federal Trade Commission, Consumer Advice. <em>How To Spot, Avoid, and Report Tech Support Scams</em>. <a href="https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams">https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams</a></li>
+<li>Apple. <em>About Assistive Access on iPhone</em>. <a href="https://support.apple.com/guide/assistive-access-iphone/iphb86e84e2baa/ios">https://support.apple.com/guide/assistive-access-iphone/iphb86e84e2baa/ios</a></li>
+<li>Samsung. <em>Using Easy Mode on my Samsung Phone</em>. <a href="https://www.samsung.com/ae/support/mobile-devices/using-easy-mode-on-my-samsung-phone">https://www.samsung.com/ae/support/mobile-devices/using-easy-mode-on-my-samsung-phone</a></li>
+<li>Lively. <em>Jitterbug smartphones for seniors</em> (product pages). <a href="https://shop.lively.com/">https://shop.lively.com/</a></li>
+<li>TechRadar. <em>GrandPad senior tablet review</em>. <a href="https://www.techradar.com/reviews/grandpad">https://www.techradar.com/reviews/grandpad</a></li>
+<li>Open-source senior launchers: <em>BaldPhone</em> (<a href="https://github.com/UriahShaulMandel/BaldPhone">https://github.com/UriahShaulMandel/BaldPhone</a>) and <em>Elder Launcher</em> (<a href="https://github.com/itsarjunsinh/elder_launcher">https://github.com/itsarjunsinh/elder_launcher</a>).</li>
+<li>Google Play Console Help. <em>Use of the AccessibilityService API</em>. <a href="https://support.google.com/googleplay/android-developer/answer/10964491">https://support.google.com/googleplay/android-developer/answer/10964491</a></li>
+<li>Roque, N. A. &amp; Boot, W. R. <em>A New Tool for Assessing Mobile Device Proficiency in Older Adults: The Mobile Device Proficiency Questionnaire</em>. Journal of Applied Gerontology, 2018. PMID 27255686.</li>
+<li>Anthropic. <em>Claude API pricing</em>. <a href="https://platform.claude.com/docs/en/about-claude/pricing">https://platform.claude.com/docs/en/about-claude/pricing</a> (rates checked 2 December 2026).</li>
+</ol>
+<h2>Appendix A. Competitor scan (summary)</h2>
+<table>
+<thead>
+<tr>
+<th>Approach (examples)</th>
+<th>Works inside the apps you already use?</th>
+<th>Shows you where to tap, you stay in control?</th>
+<th>Does the task for you?</th>
+<th>Needs another person or special device/plan?</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Senior phones and tablets</strong> (Lively Jitterbug, GrandPad) [19, 20]</td>
+<td>Its own simplified phone or closed tablet</td>
+<td>No</td>
+<td>No</td>
+<td>Dedicated device + service plan/subscription; Jitterbug plans include a 24/7 human support team; GrandPad family admins manage features</td>
+<td>Commercial</td>
+</tr>
+<tr>
+<td><strong>Simplified modes and launchers</strong> (Apple Assistive Access, Samsung Easy Mode, BaldPhone, Elder Launcher) [17, 18, 21]</td>
+<td>Simplifies the home screen and, for Assistive Access, offers streamlined versions of selected apps; doesn't guide inside other apps</td>
+<td>No</td>
+<td>No</td>
+<td>Assistive Access is set up by a "trusted supporter"</td>
+<td>Built-in or free / open source</td>
+</tr>
+<tr>
+<td><strong>AI phone agents</strong> (Google Gemini screen automation; research: AppAgent, AutoDroid) [13, 14, 15]</td>
+<td>Yes (Gemini: <em>select</em> apps only)</td>
+<td>No</td>
+<td><strong>Yes</strong></td>
+<td>Gemini: recent devices only (e.g. Pixel 10/11, Galaxy S26 series), 18+, selected countries; confirms before purchases, but Google lists "completing a purchase … without your permission" as a known mistake</td>
+<td>Beta / research</td>
+</tr>
+<tr>
+<td><strong>Remote support</strong> (a relative or technician takes control via a remote-access app) [7, 16]</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes, by a human</td>
+<td>Another person; scammers use the same channel ("ask for remote access")</td>
+<td>Widely available</td>
+</tr>
+<tr>
+<td><strong>Research guidance prototypes</strong> (Synapse, IMWUT 2022; GuideMe, CHI 2026) [11, 12]</td>
+<td>Yes (overlay / floating window)</td>
+<td><strong>Yes</strong></td>
+<td>Synapse's Basic mode can tap the highlighted item</td>
+<td>Synapse: a help-giver records each tutorial by demonstration; GuideMe uses a VLM</td>
+<td>Lab studies (Synapse: 18 participants aged 60–74)</td>
+</tr>
+<tr>
+<td><strong>ElderAssist</strong></td>
+<td><strong>Yes</strong></td>
+<td><strong>Yes</strong> (default)</td>
+<td>Only if explicitly asked; irreversible actions need a spoken "yes", triggered by the AI <strong>and</strong> a human-verified button list</td>
+<td><strong>No</strong>: on an ordinary Android phone, no helper or remote access</td>
+<td>Working prototype, public repo</td>
+</tr>
+</tbody>
+</table>
+<p>The positioning is our own assessment, based on the cited product pages and papers. <code>04-competitor-scan.md</code> in the repo has more detail.</p>
+<h2>Acknowledgements and AI disclosure</h2>
+<ul>
+<li><strong>Runtime AI services in the prototype:</strong> Anthropic Claude Haiku 4.5 (lost-user rescue) and OpenAI GPT-4o mini (Help questions).</li>
+<li><strong>AI help with this proposal:</strong> research gathering, drafting and editing were assisted by Claude (Anthropic) via Claude Code. The team checked every statistic against its source, and all final wording and decisions are ours.</li>
+<li><strong>Open-source building blocks:</strong> Kotlin Multiplatform and Compose Multiplatform (JetBrains), Android SDK, Gradle.</li>
+<li><strong>Prior work:</strong> the prototype was first built at a JetBrains hackathon at NYU Abu Dhabi in September 2026. This FRONTIER//26 submission is the expanded proposal, and the repo is linked as proof of concept.</li>
+</ul></body></html>

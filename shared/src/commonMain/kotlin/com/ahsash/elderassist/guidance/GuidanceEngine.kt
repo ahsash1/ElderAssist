@@ -15,6 +15,16 @@ sealed interface GuidanceState {
         val element: ScreenElement,
     ) : GuidanceState
 
+    /**
+     * The screen changed and [step]'s target isn't on it (yet). The instruction stays up, but
+     * there is no ring. Becomes [Stuck] if this lasts.
+     */
+    data class Waiting(
+        val task: GuidanceTask,
+        val stepIndex: Int,
+        val step: GuidanceStep,
+    ) : GuidanceState
+
     /** Nothing has matched [step] for a while; still on the same task/step. */
     data class Stuck(
         val task: GuidanceTask,
@@ -102,8 +112,12 @@ class GuidanceEngine(
                 _state.value = GuidanceState.Lost(currentTask, stepIndex)
             } else if (elapsed >= stuckAfterMillis) {
                 _state.value = GuidanceState.Stuck(currentTask, stepIndex, step)
+            } else if (_state.value is GuidanceState.Pointing) {
+                // Below the stuck threshold the banner text stays the same (no flicker), but the
+                // ring must go: its old target is no longer on screen, and a ring left at those
+                // coordinates could sit over an unrelated button.
+                _state.value = GuidanceState.Waiting(currentTask, stepIndex, step)
             }
-            // Below the stuck threshold: leave the last emitted state as-is to avoid flicker.
             return
         }
     }
