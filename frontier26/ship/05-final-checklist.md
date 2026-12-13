@@ -3,7 +3,7 @@
 Tick each item before you press **Submit**. ⚠️ marks things only you can do.
 
 ## 1. Get the demo link live (required for SHIP)
-- [ ] ⚠️ **Merge the work into `master`.** Everything is on branch `claude/ecstatic-meitner-pa56lc`. Either open a PR and merge it, or tell Claude to open the PR.
+- [x] **Merged into `master`** ([PR #2](https://github.com/ahsash1/ElderAssist/pull/2), 13 Dec 2026). CI is green on `master`.
 - [ ] ⚠️ **Turn on GitHub Pages:** repo **Settings → Pages → Build and deployment → Source: GitHub Actions**. The sandbox blocked the API, so Claude couldn't switch this on.
 - [ ] Wait for the **Deploy web demo** workflow (Actions tab) to go green, or run it by hand with "Run workflow".
 - [ ] Open https://ahsash1.github.io/ElderAssist/ **in a private window** (logged out). Then check:
@@ -21,9 +21,9 @@ Tick each item before you press **Submit**. ⚠️ marks things only you can do.
 - [x] No keys in git (`.env` and `local.properties` are gitignored; `.env.example` has placeholders)
 - [x] CI green: 31 tests on the JVM and Node, plus a debug APK build
 - [ ] ⚠️ Optional but strong: **install the APK on a real Android phone** and try the new features. Scam pause, Ask someone, on-device voice and the Settings tasks are unit-tested but **not yet tried on a device**. If something misbehaves, tell Claude what happened.
-- [ ] Optional: publish the APK as a GitHub Release (needs a tag; ask Claude) so judges can download it without opening CI.
+- [ ] Optional: publish the APK as a GitHub Release, so judges can download it without signing in. The session's API can't create releases, so do it in the browser: **Releases → Draft a new release**, tag `v1.0-frontier26`, attach the debug APK from the latest CI run.
 - [ ] ⚠️ Old commit `447895f` (from before the personal-data clean-up) may still be reachable by its ID on GitHub. Ask GitHub Support to purge cached views ("Removing sensitive data from a repository" in GitHub Docs).
-- [ ] Merge or close the old branches (`cleanup/remove-logs-rename-package`, `claude/zealous-albattani-eujse1`) so judges see one clear history.
+- [ ] Optional tidy-up: delete `cleanup/remove-logs-rename-package` (fully merged). `claude/zealous-albattani-eujse1` holds one unmerged, superseded commit (an "ElderlyAssist" rename); delete it only if you don't want it.
 
 ## 3. Video (demo video or screenshots required)
 - [ ] Record with `ship/04-demo-video-script.md` (~2:30). Use the live link, and say "practice phone" for the web version.
